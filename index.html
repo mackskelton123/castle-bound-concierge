@@ -205,9 +205,61 @@
             .lantern-card:hover,
             .btn-lantern:hover,
             .wish-pill.active,
-            .roadmap-step.active-step {
+            .roadmap-step.active-step,
+            .topic-photo-frame:hover img {
                 transform: none !important;
             }
+        }
+
+        /* Cinematic Topic Photo Frames & Lightbox Hover */
+        .topic-photo-frame {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            box-shadow: 0 14px 36px -8px rgba(5, 8, 20, 0.85), 0 0 24px rgba(245, 176, 65, 0.14);
+            cursor: zoom-in;
+        }
+        .topic-photo-frame img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .topic-photo-frame:hover img {
+            transform: scale(1.04);
+        }
+        .topic-photo-frame:hover {
+            border-color: rgba(255, 209, 102, 0.72);
+        }
+
+        /* Smooth Expandable Concierge Detail Drawers */
+        details.concierge-drawer {
+            background: linear-gradient(160deg, rgba(13, 19, 42, 0.88) 0%, rgba(7, 11, 25, 0.94) 100%);
+            border: 1px solid rgba(255, 209, 102, 0.28);
+            border-radius: 1rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        details.concierge-drawer[open] {
+            border-color: rgba(255, 209, 102, 0.58);
+            box-shadow: 0 10px 28px -6px rgba(5, 8, 20, 0.8), 0 0 18px rgba(245, 176, 65, 0.14);
+        }
+        details.concierge-drawer > summary {
+            list-style: none;
+            cursor: pointer;
+            user-select: none;
+        }
+        details.concierge-drawer > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.concierge-drawer > summary .drawer-chevron {
+            transition: transform 0.28s ease;
+        }
+        details.concierge-drawer[open] > summary .drawer-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Sensory & Neurodivergent Concierge Care Callout */
+        .sensory-callout {
+            background: linear-gradient(145deg, rgba(17, 62, 66, 0.42) 0%, rgba(13, 19, 42, 0.92) 100%);
+            border: 1px solid rgba(94, 234, 212, 0.38);
+            box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.14);
         }
 
         /* Custom Scrollbar */
@@ -273,6 +325,10 @@
                     <a href="#disney-cruise-line" onclick="switchPage('home', 'disney-cruise-line'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5 text-forest-300 font-semibold">
                         <i class="fa-solid fa-ship text-forest-300 text-xs"></i>
                         <span>Disney Cruise Line</span>
+                    </a>
+                    <a href="#booking-calculator" onclick="switchPage('home', 'booking-calculator'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-check text-lantern-400 text-xs"></i>
+                        <span>Booking Dates</span>
                     </a>
                     <a href="#roadmap-preview" onclick="switchPage('home', 'roadmap-preview'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-route text-lantern-400 text-xs"></i>
@@ -606,156 +662,234 @@
                         </p>
                     </div>
 
-                    <!-- 3 Destination Lantern Cards -->
+                    <!-- 3 Destination Lantern Cards (Upgraded with Custom Twilight Artwork & Expandable Concierge Drawers) -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                         <!-- Card 1: Theme Park Kingdoms -->
-                        <div class="lantern-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="lantern-card rounded-3xl overflow-hidden flex flex-col justify-between relative group">
                             <div>
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-castle-700 to-twilight-900 border border-lantern-300/60 flex items-center justify-center text-lantern-300 text-2xl lantern-orb-glow mb-6 animate-lantern">
-                                    <i class="fa-solid fa-wand-sparkles"></i>
+                                <div class="topic-photo-frame aspect-[16/10] w-full" onclick="openLightbox('images/wdw-magic-kingdom.jpg', 'Disney Destinations — Theme Park Kingdoms', 'Twilight fireworks over fairytale spires, paired with complimentary 60-day dining, Lightning Lane, and sensory-friendly daily pacing.')">
+                                    <img src="images/wdw-magic-kingdom.jpg" alt="Fairytale castle spires and golden fireworks reflected in a twilight moat" loading="lazy" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                    <div class="absolute top-3 left-3 bg-twilight-950/80 backdrop-blur-md border border-lantern-300/45 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-lantern-300">
+                                        <i class="fa-solid fa-wand-sparkles mr-1"></i>Theme Park Magic
+                                    </div>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 backdrop-blur-md border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100/90 font-medium">
+                                        <i class="fa-solid fa-expand text-lantern-300 mr-1"></i>View Art
+                                    </span>
                                 </div>
 
-                                <span class="text-xs uppercase tracking-widest text-lantern-300 font-bold block mb-1">
-                                    Theme Park Magic
-                                </span>
-                                <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
-                                    Disney Destinations
-                                </h3>
-                                <p class="text-sm text-parchment-100/85 leading-relaxed mb-6">
-                                    Whether it's your little one's very first glimpse of a fairytale castle or a multi-generational family reunion, we turn overwhelming park logistics into effortless magic.
-                                </p>
+                                <div class="p-7 sm:p-8 pb-4">
+                                    <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
+                                        Disney Destinations
+                                    </h3>
+                                    <p class="text-sm text-parchment-100/85 leading-relaxed mb-5">
+                                        Whether it's your little one's very first glimpse of a fairytale castle or a multi-generational family reunion, we turn overwhelming park logistics into effortless magic.
+                                    </p>
 
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Walt Disney World &amp; Disneyland:</strong> Bespoke resort matching for your family's budget &amp; style.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>60-Day Dining Strategy:</strong> Character breakfasts, royal tables &amp; hard-to-get reservations.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Lightning Lane &amp; Park Guides:</strong> Step-by-step daily plans so you skip the stress.</span>
-                                    </li>
-                                </ul>
+                                    <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Walt Disney World &amp; Disneyland:</strong> Bespoke resort matching for your family's budget &amp; style.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>60-Day Dining Strategy:</strong> Character breakfasts, royal tables &amp; hard-to-get reservations.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Lightning Lane &amp; Park Guides:</strong> Step-by-step daily plans so you skip the stress.</span>
+                                        </li>
+                                    </ul>
+
+                                    <details class="concierge-drawer mt-5">
+                                        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-lantern-200">
+                                            <span><i class="fa-solid fa-book-open text-lantern-300 mr-2"></i>Concierge Deep-Dive &amp; Sensory Tips</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2.5 border-t border-lantern-300/15">
+                                            <p><strong>WDW vs. Disneyland:</strong> Choosing between Florida's 4-park resort bubble and California's walkable 2-park classic? Kenzie compares flight times, stroller friendliness, and seasonal crowds side-by-side.</p>
+                                            <p><strong>Midday Recharge Rhythm:</strong> We build 2–3 hour afternoon resort pool &amp; quiet-room breaks into every itinerary so nobody hits sensory overload before evening fireworks.</p>
+                                            <div class="sensory-callout rounded-xl p-3 text-[11px] text-parchment-100/90">
+                                                <strong class="text-forest-300 block mb-0.5"><i class="fa-solid fa-ear-listen mr-1"></i>Sensory &amp; Accessibility Support</strong>
+                                                Full DAS advance video chat prep (30 days prior), Rider Switch coaching, and custom quiet-zone park maps for every guest.
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
                             </div>
 
-                            <div class="mt-8 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-lantern-300 font-semibold">
+                            <div class="px-7 sm:px-8 pb-7 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-lantern-300 font-semibold">
                                 <span><i class="fa-solid fa-sparkles mr-1.5"></i>100% Complimentary Planning</span>
-                                <a href="#wdw-guide" onclick="switchPage('home', 'wdw-guide'); return false;" class="bg-lantern-400/15 hover:bg-lantern-400/25 px-3 py-1 rounded-full border border-lantern-300/35 transition">Explore Guide ↓</a>
+                                <a href="#wdw-guide" onclick="switchPage('home', 'wdw-guide'); return false;" class="bg-lantern-400/15 hover:bg-lantern-400/25 px-3 py-1.5 rounded-full border border-lantern-300/35 transition">Explore Guide ↓</a>
                             </div>
                         </div>
 
                         <!-- Card 2: Enchanted Ocean Cruises (Target for Disney Cruise Line nav link) -->
-                        <div id="disney-cruise-line" class="lantern-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group scroll-mt-28">
+                        <div id="disney-cruise-line" class="lantern-card rounded-3xl overflow-hidden flex flex-col justify-between relative group scroll-mt-28">
                             <div>
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-castle-700 to-twilight-900 border border-lantern-300/60 flex items-center justify-center text-lantern-300 text-2xl lantern-orb-glow mb-6 animate-lantern-delayed">
-                                    <i class="fa-solid fa-ship"></i>
+                                <div class="topic-photo-frame aspect-[16/10] w-full" onclick="openLightbox('images/realm-cruise.jpg', 'Disney Cruise Line & Ocean Voyages', 'Unpack once for Broadway-caliber shows at sea, rotational dining, and turquoise private island sanctuaries like Castaway Cay and Lookout Cay.')">
+                                    <img src="images/realm-cruise.jpg" alt="Classic luxury cruise ship gliding at twilight past fireworks and a glowing palm island" loading="lazy" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                    <div class="absolute top-3 left-3 bg-twilight-950/80 backdrop-blur-md border border-forest-300/45 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-forest-300">
+                                        <i class="fa-solid fa-ship mr-1"></i>Starlight on the Sea
+                                    </div>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 backdrop-blur-md border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100/90 font-medium">
+                                        <i class="fa-solid fa-expand text-lantern-300 mr-1"></i>View Art
+                                    </span>
                                 </div>
 
-                                <span class="text-xs uppercase tracking-widest text-forest-300 font-bold block mb-1">
-                                    Starlight on the Sea
-                                </span>
-                                <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
-                                    Disney Cruise Line &amp; Ocean Voyages
-                                </h3>
-                                <p class="text-sm text-parchment-100/85 leading-relaxed mb-6">
-                                    Unpack once and wake up to a new horizon every morning. From Broadway-caliber shows at sea to Castaway Cay and Lookout Cay cabanas, we match your crew to the ideal ship and stateroom.
-                                </p>
+                                <div class="p-7 sm:p-8 pb-4">
+                                    <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
+                                        Disney Cruise Line &amp; Ocean Voyages
+                                    </h3>
+                                    <p class="text-sm text-parchment-100/85 leading-relaxed mb-5">
+                                        Unpack once and wake up to a new horizon every morning. From Broadway-caliber shows at sea to Castaway Cay and Lookout Cay cabanas, we match your crew to the ideal ship and stateroom.
+                                    </p>
 
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Disney Cruise Line:</strong> Rotational themed dining, fireworks at sea &amp; private island magic.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Premier Cruise Fleets:</strong> Royal Caribbean, Celebrity, Princess, Holland America &amp; MSC.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Stateroom &amp; Port Guidance:</strong> Pre-cruise hotel stays, transfers &amp; curated shore excursions.</span>
-                                    </li>
-                                </ul>
+                                    <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Disney Cruise Line Fleet:</strong> <em>Wish, Treasure, Destiny, Fantasy, Dream, Magic &amp; Wonder</em>.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Private Island Paradises:</strong> Disney Castaway Cay &amp; Lookout Cay at Lighthouse Point.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Premier Ocean Fleets:</strong> Royal Caribbean, Celebrity, Princess, Holland America &amp; MSC.</span>
+                                        </li>
+                                    </ul>
+
+                                    <details class="concierge-drawer mt-5">
+                                        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-forest-300">
+                                            <span><i class="fa-solid fa-anchor text-forest-300 mr-2"></i>Staterooms, Dining &amp; Sensory Sailing Tips</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2.5 border-t border-lantern-300/15">
+                                            <p><strong>Signature Family Staterooms:</strong> Most Disney staterooms feature split bathrooms (tub/shower separate from toilet), privacy curtains, and bunk drop-downs—Kenzie pinpoints low-motion midship decks away from noisy venues.</p>
+                                            <p><strong>Rotational Dining &amp; Kids Clubs:</strong> Your dedicated serving team follows you to a new themed restaurant every night, learning allergies and preferences by Day 1, while kids enjoy Oceaneer Club &amp; adults savor Quiet Cove or Palo.</p>
+                                            <div class="sensory-callout rounded-xl p-3 text-[11px] text-parchment-100/90">
+                                                <strong class="text-forest-300 block mb-0.5"><i class="fa-solid fa-ear-listen mr-1"></i>Sensory-Friendly Cruising</strong>
+                                                We request private dining tables, flag dietary/sensory needs in advance, and map out calm open-air promenade decks and quiet verandah mornings.
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
                             </div>
 
-                            <div class="mt-8 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-forest-300 font-semibold">
+                            <div class="px-7 sm:px-8 pb-7 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-forest-300 font-semibold">
                                 <span><i class="fa-solid fa-anchor mr-1.5"></i>Bespoke Voyage Matching</span>
-                                <a href="#quote-request" onclick="prefillRealmQuote('Disney Cruise Line / Ocean Voyage'); return false;" class="bg-forest-400/15 hover:bg-forest-400/25 px-3 py-1 rounded-full border border-forest-300/35 transition">Plan a Sailing →</a>
+                                <a href="#quote-request" onclick="prefillRealmQuote('Disney Cruise Line / Ocean Voyage'); return false;" class="bg-forest-400/15 hover:bg-forest-400/25 px-3 py-1.5 rounded-full border border-forest-300/35 transition">Plan a Sailing →</a>
                             </div>
                         </div>
 
                         <!-- Card 3: Universal & Luxury Resort Escapes -->
-                        <div class="lantern-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="lantern-card rounded-3xl overflow-hidden flex flex-col justify-between relative group">
                             <div>
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-castle-700 to-twilight-900 border border-lantern-300/60 flex items-center justify-center text-lantern-300 text-2xl lantern-orb-glow mb-6 animate-lantern">
-                                    <i class="fa-solid fa-crown"></i>
+                                <div class="topic-photo-frame aspect-[16/10] w-full" onclick="openLightbox('images/realm-universal.jpg', 'Universal Orlando, Epic Universe & Island Escapes', 'Step through celestial portals into epic adventure realms or unwind at tropical sanctuaries with Express Pass hotel perks and private transfers.')">
+                                    <img src="images/realm-universal.jpg" alt="Ornate celestial stone-and-brass archway portal lit by golden lanterns beside a twilight reflecting pool" loading="lazy" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                    <div class="absolute top-3 left-3 bg-twilight-950/80 backdrop-blur-md border border-castle-400/50 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-castle-400">
+                                        <i class="fa-solid fa-crown mr-1"></i>Beyond the Kingdom
+                                    </div>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 backdrop-blur-md border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100/90 font-medium">
+                                        <i class="fa-solid fa-expand text-lantern-300 mr-1"></i>View Art
+                                    </span>
                                 </div>
 
-                                <span class="text-xs uppercase tracking-widest text-castle-400 font-bold block mb-1">
-                                    Beyond the Kingdom
-                                </span>
-                                <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
-                                    Universal &amp; Resort Escapes
-                                </h3>
-                                <p class="text-sm text-parchment-100/85 leading-relaxed mb-6">
-                                    Step into epic worlds, wizarding alleys, or sun-drenched tropical sanctuaries. We coordinate every ticket, Express Pass, and private transfer for a seamless escape.
-                                </p>
+                                <div class="p-7 sm:p-8 pb-4">
+                                    <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mb-3">
+                                        Universal &amp; Resort Escapes
+                                    </h3>
+                                    <p class="text-sm text-parchment-100/85 leading-relaxed mb-5">
+                                        Step into epic worlds, wizarding alleys, or sun-drenched tropical sanctuaries. We coordinate every ticket, Express Pass, and private transfer for a seamless escape.
+                                    </p>
 
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Universal Orlando &amp; Epic Universe:</strong> Premier resort perks with Unlimited Express Pass.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Hawaiian &amp; Island Retreats:</strong> Aulani resort magic &amp; Caribbean all-inclusive escapes.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
-                                        <span><strong>Celebration Packages:</strong> Honeymoons, birthdays, graduations &amp; land-and-sea combos.</span>
-                                    </li>
-                                </ul>
+                                    <ul class="space-y-2.5 text-xs sm:text-sm text-parchment-100/90 border-t border-lantern-300/20 pt-5">
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Universal Orlando &amp; Epic Universe:</strong> Signature hotels with complimentary Unlimited Express Pass.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Hawaiian &amp; Island Retreats:</strong> Aulani resort magic &amp; Caribbean all-inclusive escapes.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-star text-lantern-300 text-xs mt-1 shrink-0"></i>
+                                            <span><strong>Celebration Packages:</strong> Honeymoons, birthdays, graduations &amp; land-and-sea combos.</span>
+                                        </li>
+                                    </ul>
+
+                                    <details class="concierge-drawer mt-5">
+                                        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-castle-400">
+                                            <span><i class="fa-solid fa-sparkles text-castle-400 mr-2"></i>Epic Universe Portals, Hotels &amp; Calm Spaces</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-castle-400 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2.5 border-t border-lantern-300/15">
+                                            <p><strong>Epic Universe &amp; Express Hotel Math:</strong> Staying at Loews Portofino Bay, Hard Rock Hotel, or Loews Royal Pacific includes Unlimited Express Pass for Universal Studios &amp; Islands of Adventure—often saving families hundreds compared to buying passes separately!</p>
+                                            <p><strong>Split-Stay Magic:</strong> Pair 4 nights at Walt Disney World with 2–3 nights at Universal (including Helios Grand Hotel or Stella Nova) with seamless private car transfers.</p>
+                                            <div class="sensory-callout rounded-xl p-3 text-[11px] text-parchment-100/90">
+                                                <strong class="text-forest-300 block mb-0.5"><i class="fa-solid fa-ear-listen mr-1"></i>Quiet Rooms &amp; IBCCES Card Prep</strong>
+                                                Kenzie guides you step-by-step through Universal's IBCCES Accessibility Card (30 days out) and maps out each park's dedicated Quiet Rooms.
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
                             </div>
 
-                            <div class="mt-8 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-castle-400 font-semibold">
+                            <div class="px-7 sm:px-8 pb-7 pt-4 border-t border-lantern-300/15 flex items-center justify-between text-xs text-castle-400 font-semibold">
                                 <span><i class="fa-solid fa-sun mr-1.5"></i>Restorative Getaways</span>
-                                <a href="#quote-request" onclick="prefillRealmQuote('Universal Orlando / Resort Escape'); return false;" class="bg-castle-500/20 hover:bg-castle-500/30 px-3 py-1 rounded-full border border-castle-400/35 transition">Inquire Now →</a>
+                                <a href="#quote-request" onclick="prefillRealmQuote('Universal Orlando / Resort Escape'); return false;" class="bg-castle-500/20 hover:bg-castle-500/30 px-3 py-1.5 rounded-full border border-castle-400/35 transition">Inquire Now →</a>
                             </div>
                         </div>
 
                     </div>
 
-                    <!-- First-Class Brightline High-Speed Rail Connections Banner -->
-                    <div class="mt-12 lantern-card rounded-3xl p-6 sm:p-8 border-2 border-lantern-300/50 relative overflow-hidden">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div class="lg:col-span-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-lantern-400/25 to-twilight-950 border border-lantern-300/60 flex items-center justify-center text-lantern-300 text-2xl shrink-0 lantern-orb-glow">
-                                    <i class="fa-solid fa-train-subway"></i>
-                                </div>
+                    <!-- First-Class Brightline High-Speed Rail Connections Banner (Upgraded with Custom Twilight Art & Details) -->
+                    <div class="mt-12 lantern-card rounded-3xl overflow-hidden border-2 border-lantern-300/50 relative">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                            <div class="lg:col-span-5 topic-photo-frame min-h-[220px]" onclick="openLightbox('images/realm-brightline.jpg', 'Seamless Brightline High-Speed Rail Transfers', 'Skip I-95 highway traffic with smooth SMART and PREMIUM First-Class rail transfers between Orlando (MCO) and South Florida cruise ports.')">
+                                <img src="images/realm-brightline.jpg" alt="Sleek twilight high-speed train gliding over calm Florida coastal waters under starry skies" loading="lazy" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-twilight-950/60 hidden lg:block"></div>
+                                <span class="absolute bottom-3 left-3 bg-twilight-950/80 backdrop-blur-md border border-lantern-300/45 px-2.5 py-1 rounded-lg text-[11px] text-lantern-200 font-semibold">
+                                    <i class="fa-solid fa-expand text-lantern-300 mr-1"></i>MCO ↔ South Florida Ports
+                                </span>
+                            </div>
+                            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
                                 <div>
-                                    <div class="inline-flex items-center gap-2 bg-lantern-400/15 border border-lantern-300/40 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-lantern-300 mb-1.5">
+                                    <div class="inline-flex items-center gap-2 bg-lantern-400/15 border border-lantern-300/40 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-lantern-300 mb-2">
                                         <i class="fa-solid fa-bolt"></i>
                                         <span>First-Class Carriage Connections • Land &amp; Sea</span>
                                     </div>
                                     <h3 class="font-fairytale text-xl sm:text-2xl font-bold text-parchment-50">
                                         Seamless Brightline High-Speed Rail Transfers
                                     </h3>
-                                    <p class="text-xs sm:text-sm text-parchment-100/85 mt-1 leading-relaxed">
-                                        Dreaming of pairing a Walt Disney World Resort stay with an ocean voyage out of South Florida? We seamlessly coordinate <strong>SMART and PREMIUM First-Class Brightline Rail</strong> connections between Orlando International Airport (MCO) and Miami, Aventura, Fort Lauderdale, Boca Raton, and West Palm Beach—complete with lounge access, luggage handling, and station-to-resort transfers.
+                                    <p class="text-xs sm:text-sm text-parchment-100/85 mt-2 leading-relaxed">
+                                        Dreaming of pairing a Walt Disney World Resort stay with an ocean voyage out of South Florida? We seamlessly coordinate <strong>SMART and PREMIUM First-Class Brightline Rail</strong> connections between Orlando International Airport (MCO Terminal C) and Miami, Aventura, Fort Lauderdale, Boca Raton, and West Palm Beach—complete with lounge access, luggage handling, and station-to-resort transfers.
                                     </p>
+
+                                    <details class="concierge-drawer mt-4">
+                                        <summary class="px-4 py-2.5 flex items-center justify-between text-xs font-bold text-lantern-200">
+                                            <span><i class="fa-solid fa-train-subway text-lantern-300 mr-2"></i>Why Families Love Brightline + Sensory Travel Perks</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-3.5 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15">
+                                            <p><strong>PREMIUM Cabin Upgrade:</strong> Includes a tranquil pre-boarding lounge with complimentary snacks &amp; drinks, checked bag perks, wider leather seats, and priority boarding.</p>
+                                            <p><strong>Zero Highway Stress:</strong> Kids can walk around, watch movies on free high-speed Wi-Fi, and arrive refreshed at PortMiami or Port Everglades—no rental car hassles or stop-and-go I-95 traffic.</p>
+                                        </div>
+                                    </details>
                                 </div>
-                            </div>
-                            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-2.5 text-xs">
-                                <div class="bg-twilight-950/85 border border-lantern-300/35 px-4 py-2.5 rounded-xl text-lantern-200 font-semibold flex items-center gap-2">
-                                    <i class="fa-solid fa-champagne-glasses text-lantern-300"></i>
-                                    <span>PREMIUM Lounge &amp; First-Class Seating</span>
-                                </div>
-                                <div class="bg-twilight-950/85 border border-forest-300/35 px-4 py-2.5 rounded-xl text-forest-300 font-semibold flex items-center gap-2">
-                                    <i class="fa-solid fa-ship text-forest-300"></i>
-                                    <span>Effortless Orlando ↔ Cruise Port Links</span>
+                                <div class="flex flex-wrap items-center gap-2.5 text-xs pt-2 border-t border-lantern-300/15">
+                                    <span class="bg-twilight-950/85 border border-lantern-300/35 px-3.5 py-2 rounded-xl text-lantern-200 font-semibold flex items-center gap-2">
+                                        <i class="fa-solid fa-champagne-glasses text-lantern-300"></i>
+                                        <span>PREMIUM Lounge &amp; First-Class Seating</span>
+                                    </span>
+                                    <span class="bg-twilight-950/85 border border-forest-300/35 px-3.5 py-2 rounded-xl text-forest-300 font-semibold flex items-center gap-2">
+                                        <i class="fa-solid fa-ship text-forest-300"></i>
+                                        <span>Effortless Orlando ↔ Cruise Port Links</span>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -825,6 +959,19 @@
                     <!-- TAB 1: MAGIC KINGDOM PARK -->
                     <div id="wdw-panel-mk" role="tabpanel" class="wdw-tab-panel space-y-8">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+                            <!-- Cinematic Park Illustration Banner -->
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-magic-kingdom.jpg', 'Magic Kingdom Park — Six Enchanted Lands', 'Fireworks over Cinderella Castle, classic dark rides, TRON Lightcycle / Run, Tiana\'s Bayou Adventure, and serene twilight lantern walks.')">
+                                <img src="images/wdw-magic-kingdom.jpg" alt="Fairytale castle illuminated by golden fireworks and cobblestone lanterns at twilight" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                        <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-lantern-200"><i class="fa-solid fa-calendar-day text-lantern-300 mr-1.5"></i>Recommended: 1.5 – 2 Days</span>
+                                        <span class="bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-forest-300"><i class="fa-solid fa-train-subway mr-1.5"></i>Monorail, Ferry &amp; Resort Buses</span>
+                                    </div>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-lantern-300/20">
                                 <div>
                                     <span class="text-xs uppercase tracking-widest text-lantern-300 font-bold block mb-1">
@@ -919,12 +1066,62 @@
                                     </ul>
                                 </div>
                             </div>
+
+                            <!-- Expandable Concierge Deep-Dive Drawers & Sensory Care -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-7">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-utensils text-lantern-300 mr-2"></i>Dining Gems, Treats &amp; Fireworks Viewing Strategy</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Table-Service Favorites:</strong> <em>Cinderella's Royal Table</em> (book right at 60 days!), <em>Jungle Navigation Co. LTD Skipper Canteen</em> (top flavor &amp; witty humor), <em>Crystal Palace</em> (Pooh character buffet), and <em>Be Our Guest</em>.</p>
+                                        <p><strong>Quick-Service &amp; Treats:</strong> Fresh fruit Nutella waffles at <em>Sleepy Hollow</em>, Pineapple Dole Whip at <em>Aloha Isle</em>, cheeseburger spring rolls at the Adventureland cart, and mobile-ordered meals at <em>Columbia Harbour House</em> (calm upstairs seating!).</p>
+                                        <p><strong>Fireworks Pro-Tip:</strong> For Main Street projections, stand near Casey's Corner / Plaza Garden; for zero-crush breathing room, watch behind the castle near Fantasyland or from a Monorail resort beach!</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-bolt text-lantern-300 mr-2"></i>Rope Drop, Lightning Lane &amp; Midday Pacing Plan</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Early Theme Park Entry:</strong> Resort guests get 30 early minutes in Fantasyland &amp; Tomorrowland—knock out <em>Peter Pan's Flight</em> or <em>Seven Dwarfs Mine Train</em> first, then sweep Adventureland at official park open.</p>
+                                        <p><strong>Lightning Lane Priority:</strong> Lock in <em>Tiana's Bayou Adventure</em>, <em>Jungle Cruise</em>, or <em>Peter Pan's Flight</em> as your Tier-1 Multi Pass pick, and consider Single Pass for <em>TRON Lightcycle / Run</em> at dusk when the canopy glows!</p>
+                                        <p><strong>Midday Break:</strong> Take the Monorail or Resort Boat back to your hotel from 1:00–4:30 PM during peak heat and crowds, then return refreshed for twilight lanterns.</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="sensory-callout rounded-2xl p-5 mt-5 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-forest-400/20 border border-forest-300/45 flex items-center justify-center text-forest-300 shrink-0">
+                                    <i class="fa-solid fa-ear-listen text-base"></i>
+                                </div>
+                                <div class="space-y-1 text-parchment-100/90">
+                                    <strong class="font-fairytale text-forest-300 text-sm block">Concierge Pro-Tip &amp; Sensory-Friendly Magic Kingdom Care</strong>
+                                    <p class="leading-relaxed">Need a quiet sensory reset? Head to the <strong>upstairs dining room at Columbia Harbour House</strong>, the <strong>shaded Storybook Circus tent &amp; path behind Barnstormer</strong>, the <strong>Tomorrowland PeopleMover</strong> (gentle breeze, zero scary drops), or the <strong>Baby Care Center</strong> beside Crystal Palace. Bring noise-reducing headphones for <em>Happily Ever After</em> fireworks and indoor dark rides like <em>Haunted Mansion</em> and <em>Space Mountain</em>.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- TAB 2: DISNEY'S HOLLYWOOD STUDIOS -->
                     <div id="wdw-panel-hs" role="tabpanel" class="wdw-tab-panel hidden space-y-8">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+                            <!-- Cinematic Park Illustration Banner -->
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-hollywood-studios.jpg', 'Disney\'s Hollywood Studios — Become the Hero', 'Glamorous retro Art Deco cinema boulevards, Star Wars: Galaxy\'s Edge, Toy Story Land, and iconic nighttime Fantasmic! magic.')">
+                                <img src="images/wdw-hollywood-studios.jpg" alt="Retro Art Deco golden-age cinema boulevard illuminated with warm twilight lights and stars" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                        <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-lantern-200"><i class="fa-solid fa-calendar-day text-lantern-300 mr-1.5"></i>Recommended: 1 Full Day</span>
+                                        <span class="bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-forest-300"><i class="fa-solid fa-cable-car mr-1.5"></i>Disney Skyliner, Friendship Boats &amp; Walkway</span>
+                                    </div>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-lantern-300/20">
                                 <div>
                                     <span class="text-xs uppercase tracking-widest text-lantern-300 font-bold block mb-1">
@@ -1012,12 +1209,62 @@
                                     </ul>
                                 </div>
                             </div>
+
+                            <!-- Expandable Concierge Deep-Dive Drawers & Sensory Care -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-7">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-utensils text-lantern-300 mr-2"></i>Immersive Dining, Oga's Cantina &amp; Fantasmic! Packages</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Must-Book Tables:</strong> <em>Roundup Rodeo BBQ</em> (family-style Toy Story fun), <em>Sci-Fi Dine-In Theater</em> (cool, dark, quiet classic car booths!), <em>50's Prime Time Café</em>, and <em>The Hollywood Brown Derby</em>.</p>
+                                        <p><strong>Fantasmic! Dining Package Hack:</strong> Book lunch or dinner as a Fantasmic! Dining Package to score reserved center-section amphitheater seating without waiting 60+ minutes in line.</p>
+                                        <p><strong>Quick-Service Wins:</strong> Ronto Wraps at <em>Ronto Roasters</em>, totem tater tots at <em>Woody's Lunch Box</em> (Mobile Order early!), and plant-based/allergy-friendly bowls at <em>Docking Bay 7</em>.</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-bolt text-lantern-300 mr-2"></i>Rope Drop &amp; Tier-1 Lightning Lane Strategy</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Smartest First Move:</strong> Book <em>Slinky Dog Dash</em> as your #1 Tier-1 Multi Pass pick (it sells out fastest!), then rope-drop <em>Rise of the Resistance</em> or <em>Tower of Terror</em> during Early Entry.</p>
+                                        <p><strong>Shade Timing:</strong> Toy Story Land has limited shade—tour it first thing in the morning or right at sunset when the glowing carnival lights come alive!</p>
+                                        <p><strong>Custom Lightsabers &amp; Droids:</strong> <em>Savi's Workshop</em> reservations open 60 days ahead and fill quickly; Kenzie helps time your build late in the afternoon so you don't carry a hilt all day.</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="sensory-callout rounded-2xl p-5 mt-5 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-forest-400/20 border border-forest-300/45 flex items-center justify-center text-forest-300 shrink-0">
+                                    <i class="fa-solid fa-ear-listen text-base"></i>
+                                </div>
+                                <div class="space-y-1 text-parchment-100/90">
+                                    <strong class="font-fairytale text-forest-300 text-sm block">Concierge Pro-Tip &amp; Sensory-Friendly Hollywood Studios Care</strong>
+                                    <p class="leading-relaxed">Hollywood Studios has intense sound and motion headliners—recharge anytime inside the calm, air-conditioned <strong>Walt Disney Presents</strong> museum gallery, the quiet <strong>Sci-Fi Dine-In Theater</strong> booths, shaded benches near <strong>Echo Lake</strong>, or the <strong>Baby Care Center</strong> right inside the main entrance. Heads-up: <em>Rise of the Resistance</em> features intense Cast Member roleplay and sudden drops, and <em>Fantasmic!</em> uses loud pyrotechnics and water mist.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- TAB 3: EPCOT -->
                     <div id="wdw-panel-epcot" role="tabpanel" class="wdw-tab-panel hidden space-y-8">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+                            <!-- Cinematic Park Illustration Banner -->
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-epcot.jpg', 'EPCOT — Global Culture, Innovation & Festivals', 'Luminous geodesic beauty over World Showcase Lagoon, 11 international pavilions, seasonal tasting festivals, and Cosmic Rewind thrills.')">
+                                <img src="images/wdw-epcot.jpg" alt="Glowing twilight geodesic sphere over a waterfront lagoon surrounded by lantern-lit international pavilions and fireworks" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                        <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-lantern-200"><i class="fa-solid fa-calendar-day text-lantern-300 mr-1.5"></i>Recommended: 1 – 2 Days</span>
+                                        <span class="bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-forest-300"><i class="fa-solid fa-earth-americas mr-1.5"></i>2 Entrances: Main Gate &amp; Skyliner Gateway</span>
+                                    </div>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-lantern-300/20">
                                 <div>
                                     <span class="text-xs uppercase tracking-widest text-forest-300 font-bold block mb-1">
@@ -1106,12 +1353,62 @@
                                     </ul>
                                 </div>
                             </div>
+
+                            <!-- Expandable Concierge Deep-Dive Drawers & Sensory Care -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-7">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-utensils text-lantern-300 mr-2"></i>World Showcase Dining &amp; 4-Festival Tasting Guide</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Signature Tables:</strong> <em>Space 220</em> (elevator to orbital dining!), <em>Via Napoli</em> wood-fired pizza in Italy, <em>Le Cellier</em> in Canada, <em>Garden Grill</em> rotating character dining, and <em>Akershus Royal Banquet Hall</em>.</p>
+                                        <p><strong>Bakery &amp; Quick-Service Gems:</strong> Warm baguettes &amp; pastries at France's <em>Les Halles Boulangerie</em> (opens early!), School Bread in Norway, <em>Karamell-Küche</em> in Germany, and <em>Regal Eagle Smokehouse</em>.</p>
+                                        <p><strong>Festival Pro-Tip:</strong> Visit World Showcase festival booths on weekdays right at 11:00 AM—lines stay tiny compared to Friday/Saturday nights, and kids love collecting free <em>Kidcot Fun Stop</em> postcard crafts at all 11 nations!</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-compass text-lantern-300 mr-2"></i>Two-Entrance Strategy &amp; Cosmic Rewind Tips</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>International Gateway Secret:</strong> Staying on the Skyliner or Crescent Lake? Enter through the back gate between France and the UK to walk straight onto <em>Remy's Ratatouille Adventure</em> during Early Entry.</p>
+                                        <p><strong>Main Gate Strategy:</strong> Arriving via Monorail or bus? Rope-drop <em>Frozen Ever After</em> or <em>Test Track</em>, and book a Lightning Lane Single Pass for <em>Guardians of the Galaxy: Cosmic Rewind</em>.</p>
+                                        <p><strong>Save Your Feet:</strong> World Showcase is a 1.2-mile loop—hop aboard the air-conditioned <em>Friendship Boats</em> crisscrossing the lagoon whenever legs get tired!</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="sensory-callout rounded-2xl p-5 mt-5 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-forest-400/20 border border-forest-300/45 flex items-center justify-center text-forest-300 shrink-0">
+                                    <i class="fa-solid fa-ear-listen text-base"></i>
+                                </div>
+                                <div class="space-y-1 text-parchment-100/90">
+                                    <strong class="font-fairytale text-forest-300 text-sm block">Concierge Pro-Tip &amp; Sensory-Friendly EPCOT Care</strong>
+                                    <p class="leading-relaxed">EPCOT has some of the most peaceful sensory retreats at Walt Disney World: step into the dimly lit, mesmerizing <strong>SeaBase Aquarium</strong> (manatees, dolphins &amp; gentle coral reefs), stroll the quiet <strong>Japan pavilion koi garden</strong> or tucked-away <strong>Morocco courtyards</strong>, relax in the cool <strong>CommuniCore Hall</strong> seating, or enjoy a calm indoor cruise on <em>Living with the Land</em>. Note: <em>Cosmic Rewind</em> rotates smoothly in the dark—let Kenzie know if anyone in your party is prone to motion sensitivity!</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- TAB 4: DISNEY'S ANIMAL KINGDOM THEME PARK -->
                     <div id="wdw-panel-ak" role="tabpanel" class="wdw-tab-panel hidden space-y-8">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+                            <!-- Cinematic Park Illustration Banner -->
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-animal-kingdom.jpg', 'Disney\'s Animal Kingdom — Nature Alive With Magic', 'Ancient Tree of Life carvings, bioluminescent Pandora nights, 110-acre African savanna safaris, and peaceful shaded wildlife trails.')">
+                                <img src="images/wdw-animal-kingdom.jpg" alt="Ancient sculpted Tree of Life glowing beside bioluminescent flora, hanging lanterns, and a misty twilight jungle river" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                        <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-lantern-200"><i class="fa-solid fa-calendar-day text-lantern-300 mr-1.5"></i>Recommended: 1 Relaxed Day</span>
+                                        <span class="bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-forest-300"><i class="fa-solid fa-leaf mr-1.5"></i>Earliest Park Open • Best Morning Wildlife</span>
+                                    </div>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-lantern-300/20">
                                 <div>
                                     <span class="text-xs uppercase tracking-widest text-forest-300 font-bold block mb-1">
@@ -1199,6 +1496,42 @@
                                     </ul>
                                 </div>
                             </div>
+
+                            <!-- Expandable Concierge Deep-Dive Drawers & Sensory Care -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-7">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-utensils text-lantern-300 mr-2"></i>Best Park Food &amp; Early Safari Timing</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Foodie Highlights:</strong> <em>Satu'li Canteen</em> in Pandora (customizable bowls &amp; cheeseburger pods — widely voted WDW's #1 Quick Service!), <em>Nomad Lounge</em> (shaded creekside sofas &amp; gluten-free churros), <em>Tusker House</em> character safari buffet, and <em>Yak &amp; Yeti</em>.</p>
+                                        <p><strong>Wildlife Secret:</strong> Ride <em>Kilimanjaro Safaris</em> right after park open or immediately after a brief Florida afternoon shower—cooler air brings lions, giraffes, and rhinos right up to the safari trail!</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-moon text-lantern-300 mr-2"></i>Pandora Glow, Wilderness Explorers &amp; Show Flow</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Early Entry Priority:</strong> Animal Kingdom opens earliest of all 4 parks—use Early Entry for <em>Avatar Flight of Passage</em> (or grab a Single Pass) so you breeze onto <em>Na'vi River Journey</em> and <em>Kilimanjaro Safaris</em> with tiny waits.</p>
+                                        <p><strong>Interactive Kids Activity:</strong> Pick up a free <em>Wilderness Explorers</em> handbook on the bridge to Discovery Island—kids earn 25+ nature badges at their own unhurried pace while waiting for shows or dining.</p>
+                                        <p><strong>Twilight Bonus:</strong> In fall/winter when sunset hits before park close, Pandora's paths and floating mountains glow with magical bioluminescence!</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="sensory-callout rounded-2xl p-5 mt-5 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-forest-400/20 border border-forest-300/45 flex items-center justify-center text-forest-300 shrink-0">
+                                    <i class="fa-solid fa-ear-listen text-base"></i>
+                                </div>
+                                <div class="space-y-1 text-parchment-100/90">
+                                    <strong class="font-fairytale text-forest-300 text-sm block">Concierge Pro-Tip &amp; Sensory-Friendly Animal Kingdom Care</strong>
+                                    <p class="leading-relaxed">Lovers of calm nature adore Animal Kingdom: step off the main pathways onto the hushed <strong>Discovery Island Trails</strong> right beneath the Tree of Life, ride the scenic open-air <strong>Wildlife Express Train</strong> to quiet indoor spaces at <strong>Conservation Station</strong>, or unwind in the shaded alcoves of <em>Gorilla Falls</em> and <em>Maharajah Jungle Trek</em>. Note: Animal Kingdom has fewer indoor rides than other parks—we plan cooling fans, hydration stops, and mid-afternoon AC shows like <em>Festival of the Lion King</em> and <em>Finding Nemo</em>.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1206,60 +1539,103 @@
                     <div id="wdw-panel-water-springs" role="tabpanel" class="wdw-tab-panel hidden space-y-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             <!-- Typhoon Lagoon -->
-                            <div class="lantern-card rounded-3xl p-6 sm:p-8 border border-forest-300/40">
-                                <div class="flex items-center gap-3.5 mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 text-xl">
-                                        <i class="fa-solid fa-water"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-widest text-forest-300">Tropical Oasis Water Park</span>
-                                        <h3 class="font-fairytale text-2xl font-bold text-parchment-50">Disney's Typhoon Lagoon</h3>
-                                    </div>
+                            <div class="lantern-card rounded-3xl overflow-hidden border border-forest-300/40 flex flex-col">
+                                <div class="topic-photo-frame aspect-[16/9] w-full" onclick="openLightbox('images/wdw-typhoon-lagoon.jpg', 'Disney\'s Typhoon Lagoon Water Park', 'Tropical wave pool surf, lush palm coves, Miss Adventure Falls family raft rides, and soothing Castaway Creek lazy-river floats.')">
+                                    <img src="images/wdw-typhoon-lagoon.jpg" alt="Tropical twilight wave lagoon with swaying palms, glowing tiki lanterns, and a wooden shipwreck perched atop a misty peak" loading="lazy" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                    <span class="absolute top-3 left-3 bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-forest-300">Tropical Oasis Water Park</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>View Art</span>
                                 </div>
-                                <p class="text-xs sm:text-sm text-parchment-100/85 leading-relaxed mb-4">
-                                    Soak up a tropical oasis of fun! Ride the surf at America's largest outdoor wave pool, shoot the chute on a thrilling water coaster, or float along a winding lazy river creek.
-                                </p>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-parchment-100/90 bg-twilight-950/75 p-4 rounded-2xl border border-lantern-300/15">
-                                    <div>• <strong>Typhoon Lagoon Surf Pool</strong></div>
-                                    <div>• <strong>Crush 'n' Gusher</strong> Coaster</div>
-                                    <div>• <strong>Miss Adventure Falls</strong> Rafts</div>
-                                    <div>• <strong>Humunga Kowabunga</strong></div>
-                                    <div>• <strong>Castaway Creek</strong> Lazy River</div>
-                                    <div>• <strong>Gangplank, Mayday &amp; Keelhaul Falls</strong></div>
-                                    <div>• <strong>Storm Slides &amp; Bay Slides</strong></div>
-                                    <div>• <strong>Ketchakiddee Creek</strong> (Preschoolers)</div>
+                                <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-3.5 mb-3">
+                                            <div class="w-11 h-11 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 text-lg shrink-0">
+                                                <i class="fa-solid fa-water"></i>
+                                            </div>
+                                            <h3 class="font-fairytale text-2xl font-bold text-parchment-50">Disney's Typhoon Lagoon</h3>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-parchment-100/85 leading-relaxed mb-4">
+                                            Soak up a tropical oasis of fun! Ride the surf at America's largest outdoor wave pool, shoot the chute on a thrilling water coaster, or float along a winding lazy river creek.
+                                        </p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-parchment-100/90 bg-twilight-950/75 p-4 rounded-2xl border border-lantern-300/15">
+                                            <div>• <strong>Typhoon Lagoon Surf Pool</strong></div>
+                                            <div>• <strong>Crush 'n' Gusher</strong> Coaster</div>
+                                            <div>• <strong>Miss Adventure Falls</strong> Rafts</div>
+                                            <div>• <strong>Humunga Kowabunga</strong></div>
+                                            <div>• <strong>Castaway Creek</strong> Lazy River</div>
+                                            <div>• <strong>Gangplank, Mayday &amp; Keelhaul Falls</strong></div>
+                                            <div>• <strong>Storm Slides &amp; Bay Slides</strong></div>
+                                            <div>• <strong>Ketchakiddee Creek</strong> (Preschoolers)</div>
+                                        </div>
+                                    </div>
+                                    <details class="concierge-drawer mt-4">
+                                        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-forest-300">
+                                            <span><i class="fa-solid fa-umbrella-beach mr-2"></i>Cabanas, Free Towels &amp; Sensory Tips</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-3.5 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15">
+                                            <p><strong>Resort Guest Perks:</strong> Complimentary towels for Disney Resort guests! Ask Kenzie about reserving a private shaded <em>Beachcomber Shack</em> (with dedicated attendant, cold water &amp; lockers) 60 days out.</p>
+                                            <p><strong>Sensory Note:</strong> The Surf Pool lets out a loud sonic "boom" every 90 seconds before big waves roll—for calm, quiet floating, stick to shaded <em>Castaway Creek</em> or the gentler side coves.</p>
+                                        </div>
+                                    </details>
                                 </div>
                             </div>
 
                             <!-- Blizzard Beach -->
-                            <div class="lantern-card rounded-3xl p-6 sm:p-8 border border-forest-300/40">
-                                <div class="flex items-center gap-3.5 mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 text-xl">
-                                        <i class="fa-solid fa-snowflake"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-widest text-forest-300">Ski-Resort Wonderland Water Park</span>
-                                        <h3 class="font-fairytale text-2xl font-bold text-parchment-50">Disney's Blizzard Beach</h3>
-                                    </div>
+                            <div class="lantern-card rounded-3xl overflow-hidden border border-forest-300/40 flex flex-col">
+                                <div class="topic-photo-frame aspect-[16/9] w-full" onclick="openLightbox('images/wdw-blizzard-beach.jpg', 'Disney\'s Blizzard Beach Water Park', 'Whimsical alpine ski-lodge charm meets warm Florida turquoise waters—featuring Teamboat Springs, Cross Country Creek, and heated winter pools.')">
+                                    <img src="images/wdw-blizzard-beach.jpg" alt="Whimsical snow-dusted alpine ski lodge water park lit by warm golden chalet lanterns with glowing turquoise lazy river pools" loading="lazy" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                    <span class="absolute top-3 left-3 bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-forest-300">Ski-Resort Wonderland Water Park</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>View Art</span>
                                 </div>
-                                <p class="text-xs sm:text-sm text-parchment-100/85 leading-relaxed mb-4">
-                                    Cool off in a winter-themed wonderland! Plunge down Mount Gushmore on towering free-fall slides, race side-by-side on toboggans, or share a family whitewater raft adventure.
-                                </p>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-parchment-100/90 bg-twilight-950/75 p-4 rounded-2xl border border-lantern-300/15">
-                                    <div>• <strong>Summit Plummet</strong> &amp; <strong>Slush Gusher</strong></div>
-                                    <div>• <strong>Teamboat Springs</strong> Family Raft</div>
-                                    <div>• <strong>Toboggan Racers</strong> &amp; <strong>Snow Stormers</strong></div>
-                                    <div>• <strong>Downhill Double Dipper</strong></div>
-                                    <div>• <strong>Runoff Rapids</strong> &amp; <strong>Chairlift</strong></div>
-                                    <div>• <strong>Cross Country Creek</strong> Lazy River</div>
-                                    <div>• <strong>Melt-Away Bay</strong> Wave Pool</div>
-                                    <div>• <strong>Tike's Peak &amp; Ski Patrol Camp</strong></div>
+                                <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-3.5 mb-3">
+                                            <div class="w-11 h-11 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 text-lg shrink-0">
+                                                <i class="fa-solid fa-snowflake"></i>
+                                            </div>
+                                            <h3 class="font-fairytale text-2xl font-bold text-parchment-50">Disney's Blizzard Beach</h3>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-parchment-100/85 leading-relaxed mb-4">
+                                            Cool off in a winter-themed wonderland! Plunge down Mount Gushmore on towering free-fall slides, race side-by-side on toboggans, or share a family whitewater raft adventure.
+                                        </p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-parchment-100/90 bg-twilight-950/75 p-4 rounded-2xl border border-lantern-300/15">
+                                            <div>• <strong>Summit Plummet</strong> &amp; <strong>Slush Gusher</strong></div>
+                                            <div>• <strong>Teamboat Springs</strong> Family Raft</div>
+                                            <div>• <strong>Toboggan Racers</strong> &amp; <strong>Snow Stormers</strong></div>
+                                            <div>• <strong>Downhill Double Dipper</strong></div>
+                                            <div>• <strong>Runoff Rapids</strong> &amp; <strong>Chairlift</strong></div>
+                                            <div>• <strong>Cross Country Creek</strong> Lazy River</div>
+                                            <div>• <strong>Melt-Away Bay</strong> Wave Pool</div>
+                                            <div>• <strong>Tike's Peak &amp; Ski Patrol Camp</strong></div>
+                                        </div>
+                                    </div>
+                                    <details class="concierge-drawer mt-4">
+                                        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-forest-300">
+                                            <span><i class="fa-solid fa-mountain-sun mr-2"></i>Polar Patios, Heated Water &amp; Family Tips</span>
+                                            <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-[11px]"></i>
+                                        </summary>
+                                        <div class="px-4 pb-3.5 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15">
+                                            <p><strong>Best For All Ages:</strong> <em>Melt-Away Bay</em> has gentle bobbing waves (no giant knocking breakers!) and <em>Tike's Peak</em> is Frozen-themed perfection for toddlers. Don't miss warm mini donuts from <em>Mini Donuts by Joffrey's</em>!</p>
+                                            <p><strong>Sensory &amp; Shade Note:</strong> Book a <em>Polar Patio</em> shaded deck for guaranteed quiet family home-base seating, and ride the scenic Chairlift to skip the steep stairs up Mount Gushmore.</p>
+                                        </div>
+                                    </details>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Disney Springs Comprehensive Showcase -->
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-disney-springs.jpg', 'Disney Springs — Waterfront Dining, Shopping & Entertainment', 'Nearly 150 venues across four waterfront neighborhoods—no park ticket required, with complimentary resort boats and buses.')">
+                                <img src="images/wdw-disney-springs.jpg" alt="Cobblestone waterfront promenade illuminated with warm string lights, wrought-iron lanterns, and a glowing paddleboat at twilight" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-[11px] font-semibold text-lantern-200"><i class="fa-solid fa-sparkles text-lantern-300 mr-1.5"></i>Free Admission &amp; Free Garage Parking</span>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-lantern-300/20">
                                 <div>
                                     <span class="text-xs uppercase tracking-widest text-lantern-300 font-bold block mb-1">
@@ -1309,12 +1685,31 @@
                                     </ul>
                                 </div>
                             </div>
+
+                            <div class="sensory-callout rounded-2xl p-5 mt-6 flex flex-col sm:flex-row items-start gap-4 text-xs sm:text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-forest-400/20 border border-forest-300/45 flex items-center justify-center text-forest-300 shrink-0">
+                                    <i class="fa-solid fa-cookie-bite text-base"></i>
+                                </div>
+                                <div class="space-y-1 text-parchment-100/90">
+                                    <strong class="font-fairytale text-forest-300 text-sm block">Disney Springs Concierge Secrets &amp; Sensory-Friendly Timing</strong>
+                                    <p class="leading-relaxed"><strong>Gideon's Bakehouse Tip:</strong> Join the virtual queue right after arriving so you can browse peacefully while waiting for your text! <strong>OpenTable Secret:</strong> Top Disney Springs restaurants like <em>The Boathouse</em>, <em>Summer House on the Lake</em>, and <em>Wine Bar George</em> release extra reservations on OpenTable even when Disney's app looks full. For the calmest sensory experience, visit weekday mornings (10:00 AM–1:00 PM) before lively evening bands begin.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- TAB 6: KNOW BEFORE YOU GO & MY DISNEY EXPERIENCE -->
                     <div id="wdw-panel-know-before" role="tabpanel" class="wdw-tab-panel hidden space-y-8">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-forest-300/45">
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full mb-7" onclick="openLightbox('images/wdw-know-before.jpg', 'Know Before You Go — Effortless Concierge Strategy', 'Every app setup, Lightning Lane rule, DAS timeline, and booking deadline mapped out gently so you travel with confidence.')">
+                                <img src="images/wdw-know-before.jpg" alt="Fairytale concierge desk at twilight with an illuminated storybook map, antique brass compass, pocket watch, and warm glowing lantern" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/25 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <span class="bg-twilight-950/85 border border-forest-300/45 px-3 py-1 rounded-full text-[11px] font-semibold text-forest-300"><i class="fa-solid fa-compass mr-1.5"></i>Zero Tech Overwhelm • 1-on-1 Walkthrough Included</span>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
+
                             <div class="max-w-3xl mb-8">
                                 <span class="text-xs uppercase tracking-widest text-forest-300 font-bold block mb-1">
                                     Getting Ready For Your Visit • Handled Seamlessly By Kenzie
@@ -1358,6 +1753,43 @@
                                     </p>
                                 </div>
                             </div>
+
+                            <!-- Deep-Dive Tech & Sensory Playbook Drawers -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-7">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-bolt text-lantern-300 mr-2"></i>Lightning Lane Multi Pass vs. Single Pass Explained</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Multi Pass:</strong> Pre-select up to 3 attractions per day in advance (7 days prior to check-in for Disney Resort guests; 3 days prior for off-site guests). Once you scan into your first ride, you can immediately book another—even across parks with Park Hopper!</p>
+                                        <p><strong>Single Pass:</strong> Individual purchases (up to 2/day) for the most in-demand rides: <em>TRON</em>, <em>Seven Dwarfs Mine Train</em>, <em>Rise of the Resistance</em>, <em>Cosmic Rewind</em>, and <em>Flight of Passage</em>.</p>
+                                        <p><strong>Premier Pass:</strong> Ultra-flexible all-in-one pass granting single entry to every Lightning Lane in one park with zero return-time scheduling.</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-forest-300">
+                                        <span><i class="fa-solid fa-ear-listen text-forest-300 mr-2"></i>DAS Prep, Rider Switch &amp; Resort Grocery Delivery</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Disability Access Service (DAS):</strong> Registration takes place via live video chat with a Cast Member up to <strong>30 days before your park visit</strong>. Kenzie helps you understand what to expect and builds backup low-wait &amp; Return-to-Queue options tailored to your family.</p>
+                                        <p><strong>Rider Switch:</strong> Traveling with little ones or guests who prefer skipping thrill rides? One adult waits calmly while the other rides—then swaps straight into the Lightning Lane with up to two guests!</p>
+                                        <p><strong>Grocery Delivery:</strong> Order safe familiar snacks, breakfast staples, and bottled water straight to your resort's Bell Services—huge money and sensory saver!</p>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-forest-300/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <p class="text-xs sm:text-sm text-parchment-100/85">
+                                    <i class="fa-solid fa-calendar-check text-lantern-300 mr-1.5"></i>Want to see your exact <strong>60-day dining</strong>, <strong>30-day DAS</strong>, and <strong>7-day Lightning Lane</strong> dates?
+                                </p>
+                                <a href="#booking-calculator" onclick="switchPage('home', 'booking-calculator'); return false;" class="btn-lantern font-bold px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-2 shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Open Booking Window Calculator ↓</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -1388,6 +1820,12 @@
 
                             <!-- 1. Magic Kingdom Resort Area -->
                             <div class="bg-twilight-950/60 p-6 sm:p-8 rounded-3xl border border-lantern-300/35">
+                                <div class="topic-photo-frame rounded-2xl aspect-[24/7] sm:aspect-[28/7] w-full mb-5" onclick="openLightbox('images/wdw-magic-kingdom.jpg', 'Magic Kingdom Resort Area — Monorail & Seven Seas Lagoon', 'Walk, glide by Monorail, or take a lantern-lit water taxi straight back from Magic Kingdom fireworks.')">
+                                    <img src="images/wdw-magic-kingdom.jpg" alt="Magic Kingdom Resort Area twilight fireworks and lakeside lanterns" loading="lazy" class="w-full h-full object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-twilight-950/85 via-twilight-950/25 to-transparent"></div>
+                                    <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-lantern-200"><i class="fa-solid fa-crown text-lantern-300 mr-1.5"></i>Monorail, Walking Path &amp; Seven Seas Lagoon</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[10px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Zoom</span>
+                                </div>
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-lantern-300/20">
                                     <div class="flex items-center gap-3.5">
                                         <div class="w-11 h-11 rounded-2xl bg-lantern-400/20 border border-lantern-300/50 flex items-center justify-center text-lantern-300 shrink-0">
@@ -1476,10 +1914,27 @@
                                         <p class="text-[11px] text-lantern-200/85 mt-3 pt-2.5 border-t border-lantern-300/15"><strong>Includes:</strong> The DVC One-Bedroom Cabins at Fort Wilderness &amp; Full-Hookup Campsites</p>
                                     </div>
                                 </div>
+
+                                <details class="concierge-drawer mt-5">
+                                    <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-key text-lantern-300 mr-2"></i>Magic Kingdom Area Concierge Tips &amp; Quiet Room Requests</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-[11px]"></i>
+                                    </summary>
+                                    <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-1.5 border-t border-lantern-300/15">
+                                        <p><strong>Stroller &amp; Fireworks Advantage:</strong> Walk directly to Magic Kingdom from Contemporary &amp; Grand Floridian—zero folding strollers at park close! Polynesian &amp; Grand Floridian beaches also pipe in the fireworks soundtrack nightly.</p>
+                                        <p><strong>Quiet Sensory Sanctuary:</strong> <em>Wilderness Lodge</em> (Boulder Ridge side) and <em>Fort Wilderness Cabins</em> offer tranquil pine forests, rocking chairs, and zero hallway noise.</p>
+                                    </div>
+                                </details>
                             </div>
 
                             <!-- 2. EPCOT Resort Area (Including Swan, Dolphin & Swan Reserve) -->
                             <div class="bg-twilight-950/60 p-6 sm:p-8 rounded-3xl border border-forest-300/35">
+                                <div class="topic-photo-frame rounded-2xl aspect-[24/7] sm:aspect-[28/7] w-full mb-5" onclick="openLightbox('images/wdw-epcot.jpg', 'EPCOT Resort Area — Crescent Lake & Skyliner Corridor', 'Walk to two theme parks, cruise aboard Friendship Boats, or glide on the Disney Skyliner right from your resort doorstep.')">
+                                    <img src="images/wdw-epcot.jpg" alt="EPCOT Resort Area twilight waterfront and glowing geodesic sphere" loading="lazy" class="w-full h-full object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-twilight-950/85 via-twilight-950/25 to-transparent"></div>
+                                    <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-forest-300"><i class="fa-solid fa-compass mr-1.5"></i>Walk to 2 Parks • Friendship Boats &amp; Skyliner</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[10px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Zoom</span>
+                                </div>
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-lantern-300/20">
                                     <div class="flex items-center gap-3.5">
                                         <div class="w-11 h-11 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 shrink-0">
@@ -1570,10 +2025,27 @@
                                         <p class="text-[11px] text-lantern-200/85 mt-3 pt-2 border-t border-lantern-300/15">Traditional Rooms, Junior &amp; 2-Bedroom Suites</p>
                                     </div>
                                 </div>
+
+                                <details class="concierge-drawer mt-5">
+                                    <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-forest-300">
+                                        <span><i class="fa-solid fa-key text-forest-300 mr-2"></i>EPCOT Area Concierge Tips &amp; Quiet Room Requests</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-[11px]"></i>
+                                    </summary>
+                                    <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-1.5 border-t border-lantern-300/15">
+                                        <p><strong>Pool &amp; Value Hacks:</strong> Beach &amp; Yacht Club share <em>Stormalong Bay</em> (a 3-acre sand-bottom mini water park!), while <em>Swan, Dolphin &amp; Swan Reserve</em> deliver Deluxe Extended Evening Hours at often lower nightly rates.</p>
+                                        <p><strong>Quiet Sensory Tip:</strong> Yacht Club's lobby and <em>Caribbean Beach's</em> Aruba/Jamaica villages (near the Skyliner!) are noticeably calmer than the lively BoardWalk promenade at night.</p>
+                                    </div>
+                                </details>
                             </div>
 
                             <!-- 3. Disney's Animal Kingdom Resort Area -->
                             <div class="bg-twilight-950/60 p-6 sm:p-8 rounded-3xl border border-lantern-300/35">
+                                <div class="topic-photo-frame rounded-2xl aspect-[24/7] sm:aspect-[28/7] w-full mb-5" onclick="openLightbox('images/wdw-animal-kingdom.jpg', 'Disney\'s Animal Kingdom Resort Area', 'Wake up to giraffes on the savanna at Animal Kingdom Lodge, luxury tower views at Gran Destino, or playful budget-friendly All-Star fun.')">
+                                    <img src="images/wdw-animal-kingdom.jpg" alt="Animal Kingdom Resort Area twilight nature sanctuary and glowing lanterns" loading="lazy" class="w-full h-full object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-twilight-950/85 via-twilight-950/25 to-transparent"></div>
+                                    <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-lantern-200"><i class="fa-solid fa-paw text-lantern-300 mr-1.5"></i>Savanna Views, Gran Destino Tower &amp; Value Favorites</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[10px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Zoom</span>
+                                </div>
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-lantern-300/20">
                                     <div class="flex items-center gap-3.5">
                                         <div class="w-11 h-11 rounded-2xl bg-lantern-400/20 border border-lantern-300/50 flex items-center justify-center text-lantern-300 shrink-0">
@@ -1625,10 +2097,27 @@
                                         </p>
                                     </div>
                                 </div>
+
+                                <details class="concierge-drawer mt-5">
+                                    <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-key text-lantern-300 mr-2"></i>Animal Kingdom Area Concierge Tips &amp; Quiet Room Requests</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-[11px]"></i>
+                                    </summary>
+                                    <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-1.5 border-t border-lantern-300/15">
+                                        <p><strong>Hidden Gem Upgrade:</strong> <em>Gran Destino Tower</em> at Coronado Springs feels like a 5-star Deluxe hotel (complete with rooftop <em>Toledo</em> &amp; <em>Dahlia Lounge</em>) at a Moderate price!</p>
+                                        <p><strong>Sensory Magic:</strong> Watching giraffes quietly from an <em>Animal Kingdom Lodge</em> savanna balcony with morning coffee is one of the most grounding, screen-free moments for neurodivergent kids and adults alike.</p>
+                                    </div>
+                                </details>
                             </div>
 
                             <!-- 4. Disney's Hollywood Studios Resort Area -->
                             <div class="bg-twilight-950/60 p-6 sm:p-8 rounded-3xl border border-castle-400/40">
+                                <div class="topic-photo-frame rounded-2xl aspect-[24/7] sm:aspect-[28/7] w-full mb-5" onclick="openLightbox('images/wdw-hollywood-studios.jpg', 'Disney\'s Hollywood Studios Resort Area — Skyliner Value Favorites', 'Direct Disney Skyliner flights straight from Hourglass Lake to both Hollywood Studios and EPCOT.')">
+                                    <img src="images/wdw-hollywood-studios.jpg" alt="Hollywood Studios Resort Area twilight cinema glamour" loading="lazy" class="w-full h-full object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-twilight-950/85 via-twilight-950/25 to-transparent"></div>
+                                    <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-castle-400"><i class="fa-solid fa-cable-car mr-1.5"></i>Hourglass Lake &amp; Direct Disney Skyliner Access</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[10px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Zoom</span>
+                                </div>
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-lantern-300/20">
                                     <div class="flex items-center gap-3.5">
                                         <div class="w-11 h-11 rounded-2xl bg-castle-500/25 border border-castle-400/50 flex items-center justify-center text-castle-400 shrink-0">
@@ -1669,10 +2158,27 @@
                                         </p>
                                     </div>
                                 </div>
+
+                                <details class="concierge-drawer mt-5">
+                                    <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-castle-400">
+                                        <span><i class="fa-solid fa-key text-castle-400 mr-2"></i>Skyliner Area Concierge Tips &amp; Quiet Room Requests</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-castle-400 text-[11px]"></i>
+                                    </summary>
+                                    <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-1.5 border-t border-lantern-300/15">
+                                        <p><strong>Family Suite Sweet Spot:</strong> <em>Art of Animation's</em> Cars &amp; Lion King suites sleep 6 with 2 full bathrooms, a closed master bedroom door, and indoor hallways (way quieter than outdoor motel walkways!).</p>
+                                        <p><strong>Pop Century Room Request:</strong> Ask Kenzie to request a <em>Lake View 60s or 50s top-floor room</em>—peaceful Hourglass Lake views just 2 minutes from the Skyliner bridge.</p>
+                                    </div>
+                                </details>
                             </div>
 
                             <!-- 5. Disney Springs Resort Area -->
                             <div class="bg-twilight-950/60 p-6 sm:p-8 rounded-3xl border border-forest-300/35">
+                                <div class="topic-photo-frame rounded-2xl aspect-[24/7] sm:aspect-[28/7] w-full mb-5" onclick="openLightbox('images/wdw-disney-springs.jpg', 'Disney Springs Resort Area — Sassagoula River Sanctuaries', 'Serene river boats, beignets, willow-lined paths, and Disney\'s most spacious peaceful villa retreats.')">
+                                    <img src="images/wdw-disney-springs.jpg" alt="Disney Springs Resort Area twilight riverfront and warm glowing lanterns" loading="lazy" class="w-full h-full object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-twilight-950/85 via-twilight-950/25 to-transparent"></div>
+                                    <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-forest-300"><i class="fa-solid fa-ship mr-1.5"></i>Sassagoula River Boats &amp; Tranquil Walkways</span>
+                                    <span class="absolute bottom-3 right-3 bg-twilight-950/80 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[10px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Zoom</span>
+                                </div>
                                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-lantern-300/20">
                                     <div class="flex items-center gap-3.5">
                                         <div class="w-11 h-11 rounded-2xl bg-forest-400/20 border border-forest-300/50 flex items-center justify-center text-forest-300 shrink-0">
@@ -1735,6 +2241,17 @@
                                         </p>
                                     </div>
                                 </div>
+
+                                <details class="concierge-drawer mt-5">
+                                    <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-forest-300">
+                                        <span><i class="fa-solid fa-key text-forest-300 mr-2"></i>Disney Springs Area Concierge Tips &amp; Sensory-Friendly Favorites</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-[11px]"></i>
+                                    </summary>
+                                    <div class="px-4 pb-4 pt-1 text-xs text-parchment-100/85 space-y-1.5 border-t border-lantern-300/15">
+                                        <p><strong>Kenzie's #1 Sensory-Friendly Moderate:</strong> <em>Port Orleans – French Quarter</em> has a single bus stop, compact 3-minute walks everywhere, shaded quiet courtyards, and gluten-free Mickey beignets on request!</p>
+                                        <p><strong>Direct Springs Walk:</strong> Request the <em>Congress Park</em> section at Saratoga Springs for an easy 8-minute waterside walk to Disney Springs dining.</p>
+                                    </div>
+                                </details>
                             </div>
 
                             <!-- Bespoke Resort Matching Callout -->
@@ -1757,6 +2274,19 @@
                     <!-- TAB 8: DELUXE VILLAS (MOVED INSIDE WDW REALM GUIDE) -->
                     <div id="wdw-panel-deluxe-villas" role="tabpanel" class="wdw-tab-panel hidden space-y-10">
                         <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-castle-400/50 space-y-12">
+
+                            <!-- Cinematic Deluxe Villas Illustration Banner -->
+                            <div class="topic-photo-frame rounded-2xl aspect-[21/9] sm:aspect-[24/9] w-full" onclick="openLightbox('images/wdw-deluxe-villas.jpg', 'Disney Deluxe Villas — Home-Away-From-Home Magic', 'Full kitchens, in-suite laundry, private bedrooms, and balcony fireworks views—available to book with zero DVC membership required.')">
+                                <img src="images/wdw-deluxe-villas.jpg" alt="Warm twilight luxury resort villa living room with fireplace, golden pendant lanterns, and open balcony overlooking lagoon fireworks" loading="lazy" class="w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-twilight-950/90 via-twilight-950/20 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                        <span class="bg-twilight-950/85 border border-castle-400/50 px-3 py-1 rounded-full text-castle-400"><i class="fa-solid fa-house-chimney-heart mr-1.5"></i>Sleeps 4 – 12 • Zero DVC Membership Needed</span>
+                                        <span class="bg-twilight-950/85 border border-lantern-300/45 px-3 py-1 rounded-full text-lantern-200"><i class="fa-solid fa-moon text-lantern-300 mr-1.5"></i>Includes Extended Evening Theme Park Hours</span>
+                                    </div>
+                                    <span class="bg-twilight-950/85 border border-lantern-300/40 px-2.5 py-1 rounded-lg text-[11px] text-parchment-100"><i class="fa-solid fa-expand text-lantern-300 mr-1"></i>Expand Photo</span>
+                                </div>
+                            </div>
 
                             <!-- Deluxe Villas Header -->
                             <div class="text-center max-w-4xl mx-auto">
@@ -1997,6 +2527,31 @@
                             </div>
 
                             <!-- Deluxe Villas Footer Actions -->
+                            <!-- Concierge Villa Playbook & Sensory Picks -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                                        <span><i class="fa-solid fa-basket-shopping text-lantern-300 mr-2"></i>Villa Booking Myths &amp; Grocery Delivery Hacks</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>No Timeshare Required:</strong> Anyone can book a Disney Deluxe Villa directly through Castle Bound Concierge with standard flexible cancellation, deposit terms, and automatic Disney discount monitoring!</p>
+                                        <p><strong>Kitchen Magic:</strong> Pair your full villa kitchen with Instacart, Kroger, or Garden Grocer delivery to Bell Services—easy breakfasts, allergy-safe meals, and cold snacks save hundreds and keep kids happy.</p>
+                                    </div>
+                                </details>
+
+                                <details class="concierge-drawer">
+                                    <summary class="px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-forest-300">
+                                        <span><i class="fa-solid fa-ear-listen text-forest-300 mr-2"></i>Best Quiet Villas for Neurodivergent &amp; Multi-Gen Stays</span>
+                                        <i class="fa-solid fa-chevron-down drawer-chevron text-forest-300 text-xs"></i>
+                                    </summary>
+                                    <div class="px-5 pb-4 pt-1 text-xs text-parchment-100/85 space-y-2 border-t border-lantern-300/15 leading-relaxed">
+                                        <p><strong>Top Calm Picks:</strong> <em>Old Key West</em> (largest square footage + quiet neighborhood patios), <em>Kidani Village</em> (private savanna balconies + extra full bath in 1-BR/2-BR units!), and <em>Boulder Ridge / Copper Creek Cabins</em> at Wilderness Lodge.</p>
+                                        <p><strong>Extended Evening Hours:</strong> Every Deluxe Villa guest unlocks exclusive late-night park access on select nights at Magic Kingdom, EPCOT, or Hollywood Studios with dramatically lower crowds!</p>
+                                    </div>
+                                </details>
+                            </div>
+
                             <div class="pt-4 border-t border-lantern-300/20 flex flex-wrap items-center justify-between gap-4 text-xs">
                                 <button type="button" onclick="openWdwTab('resorts')" class="bg-twilight-900/90 hover:bg-twilight-800 text-lantern-200 border border-lantern-300/40 px-4 py-2.5 rounded-xl font-semibold inline-flex items-center gap-2 transition">
                                     <i class="fa-solid fa-hotel text-lantern-400"></i>
@@ -2011,6 +2566,99 @@
                         </div>
                     </div>
 
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 3C: INTERACTIVE TRIP COUNTDOWN & BOOKING WINDOW TOOL      -->
+            <!-- ================================================================= -->
+            <section id="booking-calculator" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-twilight-950 via-twilight-900 to-twilight-950 border-t border-lantern-300/25 relative overflow-hidden">
+                <div class="max-w-6xl mx-auto relative z-10">
+
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <div class="inline-flex items-center gap-2 bg-lantern-400/15 border border-lantern-300/40 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.22em] text-lantern-300 font-semibold mb-3">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            <span>Interactive Concierge Planning Tool • Never Miss a Window</span>
+                        </div>
+                        <h2 class="font-fairytale text-3xl sm:text-5xl font-bold text-parchment-50 text-lantern-glow leading-tight">
+                            Trip Countdown &amp; Key Booking Window Calculator
+                        </h2>
+                        <p class="font-storybook text-xl sm:text-2xl text-parchment-100/85 mt-3">
+                            Enter your target check-in or sail date below to unlock your personalized dining, Lightning Lane, DAS, and cruise check-in milestones:
+                        </p>
+                    </div>
+
+                    <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45 space-y-8">
+                        <!-- Mode Switcher & Date Input Bar -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-7 border-b border-lantern-300/20">
+                            <div class="lg:col-span-5 space-y-2.5">
+                                <label class="block text-xs uppercase tracking-widest text-lantern-300 font-bold">1. Choose Your Realm</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" id="calc-mode-wdw" onclick="switchCalcMode('wdw')" class="bg-lantern-400 text-twilight-950 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-md">
+                                        <i class="fa-solid fa-chess-rook"></i>
+                                        <span>Walt Disney World</span>
+                                    </button>
+                                    <button type="button" id="calc-mode-dcl" onclick="switchCalcMode('dcl')" class="bg-twilight-950/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                        <i class="fa-solid fa-ship"></i>
+                                        <span>Disney Cruise Line</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-4 space-y-2.5">
+                                <label for="calc-date-input" id="calc-date-label" class="block text-xs uppercase tracking-widest text-lantern-300 font-bold">2. Check-In Date</label>
+                                <input type="date" id="calc-date-input" onchange="updateBookingCalculator()" class="w-full bg-twilight-950/90 border border-lantern-300/45 focus:border-lantern-300 focus:outline-none rounded-xl px-4 py-3 text-sm text-parchment-50 font-semibold">
+                            </div>
+
+                            <!-- Sub-option: WDW Resort vs Offsite OR DCL Castaway Tier -->
+                            <div class="lg:col-span-3 space-y-2.5">
+                                <div id="calc-wdw-option">
+                                    <label for="calc-wdw-stay" class="block text-xs uppercase tracking-widest text-forest-300 font-bold mb-2.5">3. Stay Type</label>
+                                    <select id="calc-wdw-stay" onchange="updateBookingCalculator()" class="w-full bg-twilight-950/90 border border-forest-300/45 focus:border-lantern-300 focus:outline-none rounded-xl px-3.5 py-3 text-xs sm:text-sm text-parchment-50 font-medium">
+                                        <option value="resort">Disney Resort Hotel (7-Day LL)</option>
+                                        <option value="offsite">Off-Site Hotel (3-Day LL)</option>
+                                    </select>
+                                </div>
+                                <div id="calc-dcl-option" class="hidden">
+                                    <label for="calc-dcl-tier" class="block text-xs uppercase tracking-widest text-forest-300 font-bold mb-2.5">3. Castaway Club Tier</label>
+                                    <select id="calc-dcl-tier" onchange="updateBookingCalculator()" class="w-full bg-twilight-950/90 border border-forest-300/45 focus:border-lantern-300 focus:outline-none rounded-xl px-3.5 py-3 text-xs sm:text-sm text-parchment-50 font-medium">
+                                        <option value="first">First-Time Cruiser (75d / 30d)</option>
+                                        <option value="silver">Silver (90d / 33d)</option>
+                                        <option value="gold">Gold (105d / 35d)</option>
+                                        <option value="platinum">Platinum (120d / 38d)</option>
+                                        <option value="pearl">Pearl (123d / 40d)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Countdown Hero Banner -->
+                        <div class="bg-gradient-to-r from-castle-900/80 via-twilight-950/90 to-forest-900/60 border border-lantern-300/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-lantern-400/20 border border-lantern-300/55 flex items-center justify-center text-lantern-300 text-2xl shrink-0 lantern-orb-glow">
+                                    <i id="calc-countdown-icon" class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-lantern-300 font-bold block">Your Magic Countdown</span>
+                                    <h3 id="calc-countdown-headline" class="font-fairytale text-xl sm:text-2xl font-bold text-parchment-50">
+                                        90 Days Until Your Fairytale Check-In!
+                                    </h3>
+                                    <p id="calc-countdown-sub" class="text-xs text-parchment-100/80 mt-0.5">
+                                        Every milestone below is tracked automatically when you book through Castle Bound Concierge.
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="sendCalculatorToQuote()" class="btn-lantern font-bold px-5 py-3 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-2 shrink-0">
+                                <i class="fa-solid fa-scroll"></i>
+                                <span>Attach Dates to Quote Scroll →</span>
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Milestone Cards Grid -->
+                        <div id="calc-milestones-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Populated dynamically by JavaScript -->
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -2072,6 +2720,20 @@
                             </p>
                         </div>
                     </div>
+
+                    <!-- Behind-the-Scenes Concierge Deliverables Drawer -->
+                    <details class="concierge-drawer max-w-4xl mx-auto mt-8">
+                        <summary class="px-6 py-4 flex items-center justify-between text-xs sm:text-sm font-bold text-lantern-200">
+                            <span><i class="fa-solid fa-list-check text-lantern-300 mr-2"></i>What Kenzie Quietly Handles Behind the Scenes (At Zero Cost to You)</span>
+                            <i class="fa-solid fa-chevron-down drawer-chevron text-lantern-300 text-xs"></i>
+                        </summary>
+                        <div class="px-6 pb-5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-parchment-100/85 border-t border-lantern-300/15">
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-check text-forest-300 mt-0.5"></i><span><strong>Automatic Promo Monitoring:</strong> If Disney releases a room or dining promo after you book, we re-price your stay so you capture the savings.</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-check text-forest-300 mt-0.5"></i><span><strong>Strategic Room Requests:</strong> Quiet courtyard buildings, top-floor views, connecting rooms, or closest-to-Skyliner requests submitted directly.</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-check text-forest-300 mt-0.5"></i><span><strong>60-Day Dining &amp; Extras Blueprint:</strong> Ranked reservation priorities, backup gems, and OpenTable/virtual-queue secrets.</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-check text-forest-300 mt-0.5"></i><span><strong>Custom Sensory &amp; Park Cheat Sheet:</strong> Mobile-friendly daily pacing plan with quiet spots, stroller routes, and Lightning Lane order.</span></div>
+                        </div>
+                    </details>
                 </div>
             </section>
 
@@ -2512,6 +3174,7 @@
                         <li><a href="#realms-preview" onclick="switchPage('home', 'realms-preview'); return false;" class="hover:text-lantern-300 transition">Enchanted Realms</a></li>
                         <li><a href="#wdw-guide" onclick="switchPage('home', 'wdw-guide'); return false;" class="hover:text-lantern-300 transition text-lantern-200">Walt Disney World Guide</a></li>
                         <li><a href="#wdw-guide" onclick="openWdwTab('deluxe-villas'); return false;" class="hover:text-lantern-300 transition text-castle-400">WDW Deluxe Villas</a></li>
+                        <li><a href="#booking-calculator" onclick="switchPage('home', 'booking-calculator'); return false;" class="hover:text-lantern-300 transition">Booking Window Calculator</a></li>
                         <li><a href="#meet-kenzie" onclick="switchPage('home', 'meet-kenzie'); return false;" class="hover:text-lantern-300 transition">Meet Kenzie</a></li>
                         <li><a href="#quote-request" onclick="switchPage('home', 'quote-request'); return false;" class="hover:text-lantern-300 transition text-lantern-200">Request a Quote</a></li>
                         <li><a href="#ethics-top" onclick="switchPage('ethics', 'ethics-top'); return false;" class="text-forest-300 hover:text-lantern-300 font-semibold transition">Ethical Standards</a></li>
@@ -2551,6 +3214,24 @@
             </div>
         </footer>
 
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- STORYBOOK FULL-SCREEN PHOTO LIGHTBOX MODAL                        -->
+    <!-- ================================================================= -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-twilight-950/92 backdrop-blur-lg p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="if (event.target === this) closeLightbox();">
+        <div class="relative max-w-5xl w-full lantern-card rounded-3xl overflow-hidden border-2 border-lantern-300/60 shadow-2xl">
+            <button type="button" onclick="closeLightbox()" aria-label="Close expanded artwork" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-twilight-950/85 hover:bg-lantern-400 text-lantern-200 hover:text-twilight-950 border border-lantern-300/50 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-twilight-950 aspect-[16/9] w-full flex items-center justify-center overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain">
+            </div>
+            <div class="p-5 sm:p-6 bg-twilight-950/95 border-t border-lantern-300/25">
+                <h3 id="lightbox-title" class="font-fairytale text-lg sm:text-xl font-bold text-lantern-200"></h3>
+                <p id="lightbox-caption" class="text-xs sm:text-sm text-parchment-100/85 mt-1 leading-relaxed"></p>
+            </div>
+        </div>
     </div>
 
     <!-- ================================================================= -->
@@ -2950,6 +3631,269 @@
                 if (chimeInterval) clearInterval(chimeInterval);
             }
         }
+
+        // 7. STORYBOOK FULL-SCREEN PHOTO LIGHTBOX
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('photo-lightbox');
+            const img = document.getElementById('lightbox-img');
+            const titleEl = document.getElementById('lightbox-title');
+            const captionEl = document.getElementById('lightbox-caption');
+            if (!modal || !img) return;
+            img.src = src;
+            img.alt = title || 'Castle Bound Concierge Illustration';
+            if (titleEl) titleEl.textContent = title || '';
+            if (captionEl) captionEl.textContent = caption || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('photo-lightbox');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // 8. INTERACTIVE TRIP COUNTDOWN & KEY BOOKING WINDOW CALCULATOR
+        let activeCalcMode = 'wdw';
+
+        function formatFriendlyDate(dateObj) {
+            return dateObj.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        function addDaysLocal(baseDate, deltaDays) {
+            const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+            d.setDate(d.getDate() + deltaDays);
+            return d;
+        }
+
+        function switchCalcMode(mode) {
+            activeCalcMode = mode;
+            const wdwBtn = document.getElementById('calc-mode-wdw');
+            const dclBtn = document.getElementById('calc-mode-dcl');
+            const wdwOpt = document.getElementById('calc-wdw-option');
+            const dclOpt = document.getElementById('calc-dcl-option');
+            const dateLabel = document.getElementById('calc-date-label');
+
+            if (mode === 'wdw') {
+                if (wdwBtn) {
+                    wdwBtn.className = 'bg-lantern-400 text-twilight-950 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-md';
+                }
+                if (dclBtn) {
+                    dclBtn.className = 'bg-twilight-950/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition';
+                }
+                if (wdwOpt) wdwOpt.classList.remove('hidden');
+                if (dclOpt) dclOpt.classList.add('hidden');
+                if (dateLabel) dateLabel.textContent = '2. Check-In Date';
+            } else {
+                if (dclBtn) {
+                    dclBtn.className = 'bg-lantern-400 text-twilight-950 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-md';
+                }
+                if (wdwBtn) {
+                    wdwBtn.className = 'bg-twilight-950/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition';
+                }
+                if (wdwOpt) wdwOpt.classList.add('hidden');
+                if (dclOpt) dclOpt.classList.remove('hidden');
+                if (dateLabel) dateLabel.textContent = '2. Sail / Embarkation Date';
+            }
+            updateBookingCalculator();
+        }
+
+        function updateBookingCalculator() {
+            const input = document.getElementById('calc-date-input');
+            const grid = document.getElementById('calc-milestones-grid');
+            const headline = document.getElementById('calc-countdown-headline');
+            const sub = document.getElementById('calc-countdown-sub');
+            const icon = document.getElementById('calc-countdown-icon');
+            if (!input || !grid) return;
+
+            const today = new Date();
+            const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            if (!input.value) {
+                const defaultDate = addDaysLocal(todayMidnight, 90);
+                const yyyy = defaultDate.getFullYear();
+                const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
+                const dd = String(defaultDate.getDate()).padStart(2, '0');
+                input.value = `${yyyy}-${mm}-${dd}`;
+            }
+
+            const parts = input.value.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return;
+            const tripDate = new Date(parts[0], parts[1] - 1, parts[2]);
+            const daysUntilTrip = Math.round((tripDate - todayMidnight) / 86400000);
+
+            if (headline) {
+                if (daysUntilTrip > 0) {
+                    headline.textContent = `${daysUntilTrip} Day${daysUntilTrip === 1 ? '' : 's'} Until ${activeCalcMode === 'wdw' ? 'Your Fairytale Check-In' : 'Embarkation Day'}!`;
+                } else if (daysUntilTrip === 0) {
+                    headline.textContent = `Today Is Your ${activeCalcMode === 'wdw' ? 'Check-In' : 'Embarkation'} Day!`;
+                } else {
+                    headline.textContent = `Selected Date Was ${Math.abs(daysUntilTrip)} Days Ago — Pick a Future Date!`;
+                }
+            }
+            if (icon) {
+                icon.className = activeCalcMode === 'wdw' ? 'fa-solid fa-chess-rook' : 'fa-solid fa-ship';
+            }
+
+            let milestones = [];
+            if (activeCalcMode === 'wdw') {
+                const stayType = document.getElementById('calc-wdw-stay')?.value || 'resort';
+                const llDays = stayType === 'resort' ? 7 : 3;
+                if (sub) {
+                    sub.textContent = stayType === 'resort'
+                        ? `Disney Resort Hotel perks unlocked: 60+10 dining window & 7-day Lightning Lane access (${formatFriendlyDate(tripDate)}).`
+                        : `Off-site guest booking windows calculated for ${formatFriendlyDate(tripDate)}. Ask Kenzie how Disney Resort perks compare!`;
+                }
+                milestones = [
+                    {
+                        badge: '60 Days Out • 6:00 AM ET',
+                        title: 'Dining & Enchanting Extras',
+                        date: addDaysLocal(tripDate, -60),
+                        icon: 'fa-utensils',
+                        accent: 'lantern',
+                        detail: stayType === 'resort'
+                            ? 'Book dining, Savi\'s Workshop & Bibbidi Bobbidi Boutique for your entire stay (up to 10 days) all at once!'
+                            : 'Book table-service dining & extras one park day at a time, 60 days ahead.'
+                    },
+                    {
+                        badge: '30 Days Out',
+                        title: 'DAS Chat & Final Balance',
+                        date: addDaysLocal(tripDate, -30),
+                        icon: 'fa-ear-listen',
+                        accent: 'forest',
+                        detail: 'Final vacation package balance is due, and Disney\'s live video registration window for DAS opens 30 days prior.'
+                    },
+                    {
+                        badge: `${llDays} Days Out • 7:00 AM ET`,
+                        title: 'Lightning Lane Pre-Selection',
+                        date: addDaysLocal(tripDate, -llDays),
+                        icon: 'fa-bolt',
+                        accent: 'castle',
+                        detail: stayType === 'resort'
+                            ? 'Lock in Multi Pass & Single Pass selections for your whole length of stay (up to 14 days)!'
+                            : 'Purchase and pre-select Lightning Lane Multi Pass & Single Pass attractions.'
+                    },
+                    {
+                        badge: 'Check-In Day',
+                        title: 'Arrival & Park Magic Begins',
+                        date: tripDate,
+                        icon: 'fa-wand-magic-sparkles',
+                        accent: 'lantern',
+                        detail: 'Tap in with MagicBand+ or MagicMobile, enjoy Early Theme Park Entry, and follow your custom concierge guide!'
+                    }
+                ];
+            } else {
+                const tier = document.getElementById('calc-dcl-tier')?.value || 'first';
+                const tierMap = {
+                    first:    { act: 75,  chk: 30, label: 'First-Time Cruiser' },
+                    silver:   { act: 90,  chk: 33, label: 'Silver Castaway Club' },
+                    gold:     { act: 105, chk: 35, label: 'Gold Castaway Club' },
+                    platinum: { act: 120, chk: 38, label: 'Platinum Castaway Club' },
+                    pearl:    { act: 123, chk: 40, label: 'Pearl Castaway Club' }
+                };
+                const cfg = tierMap[tier] || tierMap.first;
+                if (sub) {
+                    sub.textContent = `${cfg.label} cruise windows calculated for sail date ${formatFriendlyDate(tripDate)}.`;
+                }
+                milestones = [
+                    {
+                        badge: '90–120 Days Out',
+                        title: 'Final Cruise Balance Due',
+                        date: addDaysLocal(tripDate, -90),
+                        icon: 'fa-file-invoice-dollar',
+                        accent: 'lantern',
+                        detail: 'Most 1–5 night sailings are paid in full at 90 days out (longer & concierge voyages at 120 days) to unlock activity booking.'
+                    },
+                    {
+                        badge: `${cfg.act} Days Out • Midnight ET`,
+                        title: 'Port Adventures & Dining',
+                        date: addDaysLocal(tripDate, -cfg.act),
+                        icon: 'fa-anchor',
+                        accent: 'forest',
+                        detail: 'Reserve Castaway Cay / Lookout Cay cabanas, Palo or Remy dining, Bibbidi Bobbidi Boutique & shore excursions!'
+                    },
+                    {
+                        badge: `${cfg.chk} Days Out • Midnight ET`,
+                        title: 'Online Check-In & Port Arrival',
+                        date: addDaysLocal(tripDate, -cfg.chk),
+                        icon: 'fa-passport',
+                        accent: 'castle',
+                        detail: 'Upload passports/birth certificates, select your earliest Port Arrival Time (PAT), and link onboard accounts.'
+                    },
+                    {
+                        badge: 'Sail Date',
+                        title: 'All Aboard! Bon Voyage',
+                        date: tripDate,
+                        icon: 'fa-ship',
+                        accent: 'lantern',
+                        detail: 'Arrive smoothly via Brightline or private port transfer, hear your family name announced in the Grand Hall, and set sail!'
+                    }
+                ];
+            }
+
+            grid.innerHTML = milestones.map(m => {
+                const diff = Math.round((m.date - todayMidnight) / 86400000);
+                let statusBadge = '';
+                if (diff > 0) {
+                    statusBadge = `<span class="bg-twilight-900 border border-lantern-300/35 text-lantern-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold">In ${diff} day${diff === 1 ? '' : 's'}</span>`;
+                } else if (diff === 0) {
+                    statusBadge = `<span class="bg-lantern-400 text-twilight-950 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">Today!</span>`;
+                } else {
+                    statusBadge = `<span class="bg-forest-400/20 border border-forest-300/50 text-forest-300 px-2.5 py-0.5 rounded-full text-[10px] font-bold">Window Open!</span>`;
+                }
+                const borderCls = m.accent === 'forest' ? 'border-forest-300/35' : (m.accent === 'castle' ? 'border-castle-400/35' : 'border-lantern-300/35');
+                const iconCls = m.accent === 'forest' ? 'text-forest-300' : (m.accent === 'castle' ? 'text-castle-400' : 'text-lantern-300');
+                return `
+                    <div class="bg-twilight-950/85 border ${borderCls} rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest ${iconCls}">${m.badge}</span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="font-fairytale text-base font-bold text-parchment-50 flex items-center gap-2">
+                                <i class="fa-solid ${m.icon} ${iconCls} text-sm"></i>
+                                <span>${m.title}</span>
+                            </h4>
+                            <p class="font-storybook text-xl font-bold text-lantern-200">${formatFriendlyDate(m.date)}</p>
+                            <p class="text-xs text-parchment-100/80 leading-relaxed">${m.detail}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendCalculatorToQuote() {
+            const input = document.getElementById('calc-date-input');
+            const realm = activeCalcMode === 'wdw' ? 'Walt Disney World Resort' : 'Disney Cruise Line / Ocean Voyage';
+            prefillRealmQuote(realm);
+            const datesField = document.getElementById('quote-dates');
+            const notesField = document.getElementById('quote-notes');
+            if (input && input.value) {
+                const parts = input.value.split('-').map(Number);
+                const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                if (datesField) datesField.value = formatFriendlyDate(d);
+                if (notesField && !notesField.value.trim()) {
+                    notesField.value = activeCalcMode === 'wdw'
+                        ? `Calculated booking milestones for ${formatFriendlyDate(d)} check-in — please help track my 60-day dining, DAS/sensory planning, and Lightning Lane windows!`
+                        : `Calculated cruise booking milestones for ${formatFriendlyDate(d)} sail date — please help with stateroom selection, port adventures, and online check-in!`;
+                }
+            }
+        }
+
+        // Initialize Booking Calculator on Page Load
+        updateBookingCalculator();
     </script>
 </body>
 </html>
