@@ -3464,15 +3464,15 @@
 
             document.querySelectorAll('.wdw-tab-btn').forEach(btn => {
                 btn.setAttribute('aria-selected', 'false');
-                btn.classList.remove('bg-lantern-400', 'text-twilight-950', 'font-bold', 'shadow-lg');
-                btn.classList.add('bg-twilight-900/90', 'text-parchment-100', 'border', 'border-lantern-300/35', 'font-semibold');
+                btn.classList.remove('bg-lantern-400', 'hover:bg-lantern-300', 'text-twilight-950', 'font-bold', 'shadow-lg');
+                btn.classList.add('bg-twilight-900/90', 'hover:bg-twilight-800', 'text-parchment-100', 'border', 'border-lantern-300/35', 'font-semibold');
             });
 
             const targetBtn = btnEl || document.getElementById('wdw-tab-' + tabId);
             if (targetBtn) {
                 targetBtn.setAttribute('aria-selected', 'true');
-                targetBtn.classList.remove('bg-twilight-900/90', 'text-parchment-100', 'text-forest-300', 'text-lantern-200', 'text-castle-400', 'border', 'border-lantern-300/35', 'border-forest-300/45', 'border-lantern-300/45', 'border-castle-400/45', 'font-semibold');
-                targetBtn.classList.add('bg-lantern-400', 'text-twilight-950', 'font-bold', 'shadow-lg');
+                targetBtn.classList.remove('bg-twilight-900/90', 'hover:bg-twilight-800', 'text-parchment-100', 'text-forest-300', 'text-lantern-200', 'text-castle-400', 'border', 'border-lantern-300/35', 'border-forest-300/45', 'border-lantern-300/45', 'border-castle-400/45', 'font-semibold');
+                targetBtn.classList.add('bg-lantern-400', 'hover:bg-lantern-300', 'text-twilight-950', 'font-bold', 'shadow-lg');
                 const rect = targetBtn.getBoundingClientRect();
                 spawnWishBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
                 if (ambiencePlaying) {
