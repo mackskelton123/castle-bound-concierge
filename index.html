@@ -6,8 +6,8 @@
     <title>Castle Bound Concierge | Follow the Lanterns to Your Next Magical Journey</title>
     <meta name="description" content="Castle Bound Concierge — Bespoke fairytale theme park vacations, enchanted ocean cruises, and neurodivergent-friendly family getaways crafted at zero extra cost to you.">
     <link rel="canonical" href="https://castleboundconcierge.com/">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=a3">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=a3">
     <meta name="theme-color" content="#0d132a">
 
     <!-- Structured Data (SEO: TravelAgency Schema) -->
@@ -17,8 +17,8 @@
       "@type": "TravelAgency",
       "name": "Castle Bound Concierge",
       "url": "https://castleboundconcierge.com/",
-      "logo": "https://castleboundconcierge.com/3713.jpg",
-      "image": "https://castleboundconcierge.com/3738.jpg",
+      "logo": "https://castleboundconcierge.com/images/logo-crest.jpg",
+      "image": "https://castleboundconcierge.com/images/og-share.jpg",
       "description": "100% complimentary bespoke vacation planning for Walt Disney World, Disney Cruise Line, Universal Orlando & Epic Universe, and sensory-friendly family escapes.",
       "email": "kenzie@castleboundconcierge.com",
       "address": {
@@ -38,11 +38,13 @@
     <meta property="og:site_name" content="Castle Bound Concierge">
     <meta property="og:title" content="Castle Bound Concierge | Follow the Lanterns to Your Next Magical Journey">
     <meta property="og:description" content="Bespoke fairytale theme park vacations, enchanted ocean cruises, and stress-free family escapes crafted at zero extra cost to you.">
-    <meta property="og:image" content="https://castleboundconcierge.com/3713.jpg">
+    <meta property="og:image" content="https://castleboundconcierge.com/images/og-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Castle Bound Concierge | Bespoke Fairytale Travel Planning">
     <meta name="twitter:description" content="100% complimentary concierge planning for Walt Disney World, Disney Cruise Line, Universal &amp; resort escapes.">
-    <meta name="twitter:image" content="https://castleboundconcierge.com/3713.jpg">
+    <meta name="twitter:image" content="https://castleboundconcierge.com/images/og-share.jpg">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -390,7 +392,7 @@
                 <!-- Brand Crest & Title -->
                 <a href="#hero" onclick="switchPage('home', 'hero'); return false;" class="flex items-center gap-3.5 group">
                     <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-lantern-500 via-lantern-200 to-castle-500 lantern-orb-glow overflow-hidden shrink-0">
-                        <img id="nav-logo-img" src="3713.jpg" alt="Castle Bound Concierge Emblem" class="w-full h-full object-cover rounded-full bg-twilight-900" onerror="this.classList.add('hidden'); document.getElementById('nav-logo-fallback').classList.remove('hidden');">
+                        <img id="nav-logo-img" src="images/logo-icon.png" alt="Castle Bound Concierge Emblem" class="w-full h-full object-cover rounded-full bg-[#0a1026]" onerror="this.classList.add('hidden'); document.getElementById('nav-logo-fallback').classList.remove('hidden');">
                         <div id="nav-logo-fallback" class="w-full h-full rounded-full bg-twilight-900 flex items-center justify-center text-lantern-300 hidden">
                             <i class="fa-solid fa-chess-rook text-lg group-hover:scale-110 transition-transform"></i>
                         </div>
@@ -601,13 +603,13 @@
                 <!-- Hero Foreground Content -->
                 <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
 
-                    <!-- Central Circular Castle Bound Concierge Logo Medallion (3713.jpg) -->
+                    <!-- Central Circular Castle Bound Concierge Logo Medallion (images/logo-crest.jpg) -->
                     <div class="relative inline-block mb-6 group animate-lantern">
                         <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-lantern-500/45 via-lantern-300/55 to-castle-500/45 blur-xl opacity-90 group-hover:opacity-100 transition duration-500"></div>
 
                         <div class="relative w-52 h-52 sm:w-64 sm:h-64 mx-auto rounded-full p-1.5 bg-gradient-to-b from-lantern-200 via-lantern-400 to-lantern-600 lantern-orb-glow shadow-2xl">
-                            <div class="w-full h-full rounded-full overflow-hidden bg-twilight-900 border-4 border-twilight-950 relative flex items-center justify-center">
-                                <img id="hero-logo-img" src="3713.jpg" alt="Castle Bound Concierge Crest" class="w-full h-full object-cover rounded-full bg-twilight-900" onerror="this.classList.add('hidden'); document.getElementById('hero-logo-svg').classList.remove('hidden');">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-[#0a1026] border-4 border-twilight-950 relative flex items-center justify-center">
+                                <img id="hero-logo-img" src="images/logo-crest.jpg" alt="Castle Bound Concierge Crest" class="w-full h-full object-cover rounded-full bg-[#0a1026]" onerror="this.classList.add('hidden'); document.getElementById('hero-logo-svg').classList.remove('hidden');">
 
                                 <!-- Default Custom SVG Fairytale Castle Emblem Fallback -->
                                 <svg id="hero-logo-svg" viewBox="0 0 300 300" class="w-full h-full hidden">
@@ -4486,8 +4488,8 @@
                 <!-- Brand & Compliance Column -->
                 <div class="md:col-span-7 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-castle-800 border border-lantern-300 flex items-center justify-center text-lantern-300 lantern-orb-glow">
-                            <i class="fa-solid fa-chess-rook"></i>
+                        <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-lantern-500 via-lantern-200 to-castle-500 lantern-orb-glow overflow-hidden shrink-0">
+                            <img src="images/logo-icon.png" alt="Castle Bound Concierge Emblem" class="w-full h-full object-cover rounded-full bg-[#0a1026]">
                         </div>
                         <div>
                             <span class="font-fairytale text-xl text-lantern-200 font-bold block leading-none">Castle Bound Concierge</span>
@@ -6386,7 +6388,7 @@
 
         // 20. ENCHANTED RIDE HEIGHT RULER (WDW + UNIVERSAL)
         const rideHeightCatalog = [
-            { name: 'Peter Pan\'s Flight & Frozen Ever After', park: 'Magic Kingdom', min: 0, rs: false, vibe: 'Gentle Magic' },
+            { name: 'Peter Pan\'s Flight & Haunted Mansion', park: 'Magic Kingdom', min: 0, rs: false, vibe: 'Gentle Magic' },
             { name: 'Tomorrowland Speedway (Drive w/ Adult)', park: 'Magic Kingdom', min: 32, rs: false, vibe: 'Gentle' },
             { name: 'The Barnstormer', park: 'Magic Kingdom', min: 35, rs: true, vibe: 'First Coaster' },
             { name: 'Seven Dwarfs Mine Train', park: 'Magic Kingdom', min: 38, rs: true, vibe: 'Family Coaster' },
