@@ -521,6 +521,10 @@
                     </a>
                 </div>
             </div>
+            <!-- Luminous Golden Starlight Reading Progress Bar -->
+            <div class="w-full h-[2px] bg-twilight-900/80 overflow-hidden" aria-hidden="true">
+                <div id="scroll-lantern-bar" class="h-full w-0 bg-gradient-to-r from-lantern-500 via-lantern-300 to-forest-300 shadow-[0_0_10px_#ffd166] transition-[width] duration-150"></div>
+            </div>
         </header>
 
         <!-- ================================================================= -->
@@ -661,6 +665,16 @@
                         <a href="#wdw-guide" onclick="switchPage('home', 'wdw-guide'); return false;" class="w-full sm:w-auto bg-twilight-900/90 hover:bg-twilight-800 text-parchment-50 border border-lantern-300/40 hover:border-lantern-300 font-semibold px-8 py-4 rounded-2xl text-base backdrop-blur-md transition flex items-center justify-center gap-2.5">
                             <i class="fa-solid fa-wand-magic-sparkles text-lantern-300"></i>
                             <span>Explore Walt Disney World Guide</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Interactive Magic Playground Shortcut Strip -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+                        <a href="#lantern-sky" onclick="switchPage('home', 'lantern-sky'); return false;" class="bg-twilight-950/80 hover:bg-twilight-800 border border-lantern-300/35 text-lantern-200 px-4 py-2 rounded-full font-semibold inline-flex items-center gap-1.5 backdrop-blur-md transition">
+                            <i class="fa-solid fa-fire-flame-curved text-lantern-300"></i><span>Release a Sky Lantern &amp; Fireworks</span>
+                        </a>
+                        <a href="#magic-studio" onclick="switchPage('home', 'magic-studio'); return false;" class="bg-twilight-950/80 hover:bg-twilight-800 border border-forest-300/35 text-forest-300 px-4 py-2 rounded-full font-semibold inline-flex items-center gap-1.5 backdrop-blur-md transition">
+                            <i class="fa-solid fa-wand-sparkles"></i><span>Open Magic Studio (9 Free Family Tools)</span>
                         </a>
                     </div>
 
@@ -3363,25 +3377,37 @@
                             The Lantern Magic Studio
                         </h2>
                         <p class="font-storybook text-xl sm:text-2xl text-parchment-100/85 mt-3">
-                            Design a downloadable countdown poster, discover your fairytale travel personality, spin the Disney snack wheel, pack your trunk, or explore ballpark trip budgets:
+                            Nine enchanted, complimentary tools for families: countdown posters, travel personality quiz, snack wheel, ride height ruler, dream day builder, best-month calendar, trivia quest, packing trunk &amp; budget explorer:
                         </p>
                     </div>
 
-                    <!-- Magic Studio 5-Tab Bar -->
-                    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8" role="tablist" aria-label="Lantern Magic Studio Tools">
-                        <button type="button" id="studio-tab-poster" role="tab" aria-selected="true" onclick="switchStudioTab('poster', this)" class="studio-tab-btn bg-lantern-400 hover:bg-lantern-300 text-twilight-950 font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition shadow-lg">
-                            <i class="fa-solid fa-image"></i><span>Countdown Poster Maker</span>
+                    <!-- Magic Studio 9-Tab Bar -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8" role="tablist" aria-label="Lantern Magic Studio Tools">
+                        <button type="button" id="studio-tab-poster" role="tab" aria-selected="true" onclick="switchStudioTab('poster', this)" class="studio-tab-btn bg-lantern-400 hover:bg-lantern-300 text-twilight-950 font-bold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition shadow-lg">
+                            <i class="fa-solid fa-image"></i><span>Countdown Poster</span>
                         </button>
-                        <button type="button" id="studio-tab-personality" role="tab" aria-selected="false" onclick="switchStudioTab('personality', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-hat-wizard"></i><span>Travel Personality Quiz</span>
+                        <button type="button" id="studio-tab-heights" role="tab" aria-selected="false" onclick="switchStudioTab('heights', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-ruler-vertical"></i><span>Ride Height Ruler</span>
                         </button>
-                        <button type="button" id="studio-tab-wheel" role="tab" aria-selected="false" onclick="switchStudioTab('wheel', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-dharmachakra"></i><span>Magic Fortune Wheel</span>
+                        <button type="button" id="studio-tab-builder" role="tab" aria-selected="false" onclick="switchStudioTab('builder', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-book-open"></i><span>Dream Day Builder</span>
                         </button>
-                        <button type="button" id="studio-tab-trunk" role="tab" aria-selected="false" onclick="switchStudioTab('trunk', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                        <button type="button" id="studio-tab-seasons" role="tab" aria-selected="false" onclick="switchStudioTab('seasons', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-calendar-days"></i><span>Best Months</span>
+                        </button>
+                        <button type="button" id="studio-tab-trivia" role="tab" aria-selected="false" onclick="switchStudioTab('trivia', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-trophy"></i><span>Magic Trivia</span>
+                        </button>
+                        <button type="button" id="studio-tab-personality" role="tab" aria-selected="false" onclick="switchStudioTab('personality', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-hat-wizard"></i><span>Personality Quiz</span>
+                        </button>
+                        <button type="button" id="studio-tab-wheel" role="tab" aria-selected="false" onclick="switchStudioTab('wheel', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-dharmachakra"></i><span>Fortune Wheel</span>
+                        </button>
+                        <button type="button" id="studio-tab-trunk" role="tab" aria-selected="false" onclick="switchStudioTab('trunk', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-suitcase-rolling"></i><span>Pack Your Trunk</span>
                         </button>
-                        <button type="button" id="studio-tab-budget" role="tab" aria-selected="false" onclick="switchStudioTab('budget', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                        <button type="button" id="studio-tab-budget" role="tab" aria-selected="false" onclick="switchStudioTab('budget', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-calculator"></i><span>Budget Explorer</span>
                         </button>
                     </div>
@@ -3607,6 +3633,144 @@
                                 </p>
                                 <button type="button" onclick="sendBudgetToQuote()" class="w-full btn-lantern font-bold py-3 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-scroll"></i><span>Get Exact Pricing &amp; Promos From Kenzie →</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 6: ENCHANTED RIDE HEIGHT RULER (WDW + UNIVERSAL) -->
+                        <div id="studio-panel-heights" class="studio-panel hidden space-y-6">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-lantern-300/20">
+                                <div class="lg:col-span-4 space-y-2">
+                                    <label for="height-child-name" class="block text-xs font-bold uppercase tracking-wider text-lantern-300">Little Adventurer's Name</label>
+                                    <input type="text" id="height-child-name" value="Your Explorer" maxlength="24" oninput="renderHeightChecker()" class="w-full bg-twilight-950/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-parchment-50">
+                                </div>
+                                <div class="lg:col-span-5 space-y-2">
+                                    <div class="flex items-center justify-between text-xs font-bold">
+                                        <span class="uppercase tracking-wider text-forest-300">Height With Park Shoes</span>
+                                        <span id="height-slider-display" class="text-lantern-300 font-fairytale text-base">42" (3 ft 6 in)</span>
+                                    </div>
+                                    <input type="range" id="height-slider" min="30" max="56" value="42" oninput="renderHeightChecker()" class="w-full accent-amber-400">
+                                </div>
+                                <div class="lg:col-span-3 space-y-2">
+                                    <label for="height-park-filter" class="block text-xs font-bold uppercase tracking-wider text-castle-400">Filter Park</label>
+                                    <select id="height-park-filter" onchange="renderHeightChecker()" class="w-full bg-twilight-950/90 border border-castle-400/40 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-parchment-50">
+                                        <option value="all">All Parks (WDW + Universal)</option>
+                                        <option value="Magic Kingdom">Magic Kingdom</option>
+                                        <option value="Hollywood Studios">Hollywood Studios</option>
+                                        <option value="EPCOT">EPCOT</option>
+                                        <option value="Animal Kingdom">Animal Kingdom</option>
+                                        <option value="Universal">Universal &amp; Epic Universe</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="bg-twilight-950/85 border border-forest-300/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                                <span id="height-unlock-summary" class="font-bold text-forest-300"></span>
+                                <span class="text-parchment-100/75 text-xs"><i class="fa-solid fa-repeat text-lantern-300 mr-1"></i><strong>Rider Switch</strong> lets adults take turns on taller rides with zero double-waiting!</span>
+                            </div>
+
+                            <div id="height-rides-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 7: BUILD YOUR DREAM FAIRYTALE DAY -->
+                        <div id="studio-panel-builder" class="studio-panel hidden space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Zero-Stress Visual Itinerary Toy</span>
+                                <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-1">Design Your Dream Fairytale Day</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-lantern-300 block uppercase tracking-wider text-[10px]">1. Morning Magic</strong>
+                                    <button type="button" onclick="setDayChoice('morning','Magic Kingdom Early Entry (Fantasyland + Castle)',this)" class="day-g-morning quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">MK Early Entry &amp; Castle</button>
+                                    <button type="button" onclick="setDayChoice('morning','EPCOT France Pastries & Remy\'s Ratatouille',this)" class="day-g-morning quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">EPCOT France &amp; Remy</button>
+                                    <button type="button" onclick="setDayChoice('morning','Animal Kingdom Sunrise Kilimanjaro Safari',this)" class="day-g-morning quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">AK Sunrise Safari</button>
+                                    <button type="button" onclick="setDayChoice('morning','Sleepy Balcony Coffee & Castaway Cay Beach',this)" class="day-g-morning quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Verandah &amp; Private Island</button>
+                                </div>
+
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-forest-300 block uppercase tracking-wider text-[10px]">2. Midday Recharge</strong>
+                                    <button type="button" onclick="setDayChoice('midday','Resort Pool Swim & Cool Sensory Nap Break',this)" class="day-g-midday quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Resort Pool &amp; Quiet Nap</button>
+                                    <button type="button" onclick="setDayChoice('midday','Floating Castaway Creek Lazy River',this)" class="day-g-midday quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Water Park Lazy River</button>
+                                    <button type="button" onclick="setDayChoice('midday','Breezy Skyliner Resort Hop & Riviera Coffee',this)" class="day-g-midday quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Skyliner Hop &amp; Coffee</button>
+                                    <button type="button" onclick="setDayChoice('midday','Calm Aquarium & AC Gallery Stroll',this)" class="day-g-midday quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Calm Aquarium / AC Reset</button>
+                                </div>
+
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-castle-400 block uppercase tracking-wider text-[10px]">3. Signature Dining</strong>
+                                    <button type="button" onclick="setDayChoice('dining','Cinderella\'s Royal Table inside the Castle',this)" class="day-g-dining quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Cinderella's Royal Table</button>
+                                    <button type="button" onclick="setDayChoice('dining','Topolino\'s Terrace Rooftop Character Feast',this)" class="day-g-dining quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Topolino's Terrace</button>
+                                    <button type="button" onclick="setDayChoice('dining','Satu\'li Canteen Bowls & Nomad Lounge Churros',this)" class="day-g-dining quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Satu'li &amp; Nomad Lounge</button>
+                                    <button type="button" onclick="setDayChoice('dining','Chef Art Smith\'s Homecomin\' & Gideon\'s Cookies',this)" class="day-g-dining quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Homecomin' &amp; Gideon's</button>
+                                </div>
+
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-lantern-300 block uppercase tracking-wider text-[10px]">4. Twilight Finale</strong>
+                                    <button type="button" onclick="setDayChoice('evening','Happily Ever After Fireworks & Main Street Lanterns',this)" class="day-g-evening quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Castle Fireworks &amp; Lanterns</button>
+                                    <button type="button" onclick="setDayChoice('evening','Luminous Lagoon Show & World Showcase Stroll',this)" class="day-g-evening quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">EPCOT Luminous Finale</button>
+                                    <button type="button" onclick="setDayChoice('evening','Fresh Mickey Beignets & Sassagoula River Boat',this)" class="day-g-evening quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Beignets &amp; River Boat</button>
+                                    <button type="button" onclick="setDayChoice('evening','Pirate Night Fireworks Over the Starlit Ocean',this)" class="day-g-evening quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Ocean Fireworks at Sea</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-castle-900/80 via-twilight-950/95 to-forest-900/60 border-2 border-lantern-300/50 rounded-3xl p-6 sm:p-7 space-y-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300 block"><i class="fa-solid fa-feather-pointed mr-1.5"></i>Chapter 1: Your Custom Storybook Day</span>
+                                <p id="dream-day-story" class="font-storybook italic text-xl sm:text-2xl text-parchment-50 leading-relaxed"></p>
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    <button type="button" onclick="sendDreamDayToQuote()" class="btn-lantern font-bold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-scroll"></i><span>Send My Dream Day to Kenzie →</span>
+                                    </button>
+                                    <button type="button" onclick="copyDreamDay()" class="bg-twilight-900 hover:bg-twilight-800 text-lantern-200 border border-lantern-300/40 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition">
+                                        <i class="fa-solid fa-copy"></i><span id="copy-day-label">Copy Chapter Text</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 8: 12-MONTH BEST TIME TO GO GLOW CALENDAR -->
+                        <div id="studio-panel-seasons" class="studio-panel hidden space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-forest-300">Crowds • Weather • EPCOT Festivals • Special Parties</span>
+                                <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-1">When Is the Best Month to Visit?</h3>
+                            </div>
+
+                            <div id="season-month-pills" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                                <!-- Populated dynamically -->
+                            </div>
+
+                            <div id="season-detail-card" class="bg-twilight-950/90 border-2 border-lantern-300/45 rounded-3xl p-6 sm:p-8 space-y-4">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 9: MAGIC TRIVIA QUEST & FAIRY GODFATHER TIP DECK -->
+                        <div id="studio-panel-trivia" class="studio-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                            <div class="lg:col-span-7 bg-twilight-950/90 border border-lantern-300/40 rounded-3xl p-6 sm:p-7 space-y-5">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span id="trivia-progress-badge" class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Question 1 of 6</span>
+                                    <span id="trivia-score-badge" class="bg-forest-400/20 border border-forest-300/45 text-forest-300 px-3 py-1 rounded-full text-xs font-bold">Score: 0</span>
+                                </div>
+                                <h3 id="trivia-question-text" class="font-fairytale text-xl sm:text-2xl font-bold text-parchment-50 leading-snug"></h3>
+                                <div id="trivia-options-box" class="space-y-2.5 text-xs sm:text-sm"></div>
+                                <div id="trivia-feedback-box" class="hidden bg-twilight-900/90 border border-lantern-300/35 rounded-2xl p-4 text-xs sm:text-sm text-parchment-100/90 space-y-3">
+                                    <p id="trivia-feedback-text"></p>
+                                    <button type="button" id="trivia-next-btn" onclick="nextTriviaQuestion()" class="btn-lantern font-bold px-5 py-2.5 rounded-xl text-xs">Next Question →</button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-gradient-to-br from-castle-900/80 via-twilight-950/95 to-twilight-900 border-2 border-lantern-300/45 rounded-3xl p-6 sm:p-7 space-y-4 text-center">
+                                <div class="w-14 h-14 rounded-2xl bg-lantern-400/20 border border-lantern-300/50 flex items-center justify-center text-lantern-300 text-2xl mx-auto lantern-orb-glow">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300 block">Fairy Godfather's Secret Deck</span>
+                                <h4 id="tip-card-title" class="font-fairytale text-xl font-bold text-parchment-50">Draw an Enchanted Tip Card</h4>
+                                <p id="tip-card-body" class="font-storybook italic text-lg text-parchment-100/90 leading-relaxed min-h-[84px]">
+                                    Tap below to flip a hidden Walt Disney World, Disney Cruise Line, or sensory-friendly concierge secret!
+                                </p>
+                                <button type="button" onclick="drawMagicTipCard()" class="btn-lantern font-bold px-6 py-3 rounded-xl text-xs inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-shuffle"></i><span>Flip Another Magic Tip Card</span>
                                 </button>
                             </div>
                         </div>
@@ -4403,6 +4567,12 @@
     <!-- ================================================================= -->
     <!-- FLOATING HIDDEN LANTERN SCAVENGER HUNT PILL, TOAST & REWARD MODAL -->
     <!-- ================================================================= -->
+    <!-- Floating Back-to-Castle-Top Lantern Button -->
+    <button type="button" id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });" aria-label="Scroll back to top" class="fixed bottom-4 left-4 z-40 hidden bg-twilight-950/92 hover:bg-twilight-900 border border-lantern-300/50 text-lantern-200 px-3.5 py-2.5 rounded-full text-xs font-bold shadow-2xl items-center gap-1.5 transition">
+        <i class="fa-solid fa-arrow-up text-lantern-300"></i>
+        <span class="hidden sm:inline">Top</span>
+    </button>
+
     <button type="button" id="scavenger-pill" onclick="openScavengerModal()" class="fixed bottom-4 right-4 z-40 bg-twilight-950/92 hover:bg-twilight-900 border-2 border-lantern-300/60 text-lantern-200 px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl flex items-center gap-2 transition lantern-orb-glow" title="View Hidden Lantern Scavenger Hunt progress">
         <i class="fa-solid fa-fire-flame-curved text-lantern-300"></i>
         <span id="scavenger-pill-text">Lantern Hunt: 0 / 5</span>
@@ -6185,6 +6355,297 @@
             if (notes) notes.value = `Budget Explorer ballpark: ${nights} nights (${tier} tier), ${days} park days, estimated ${range}. Please check current Disney promos and exact package pricing!`;
         }
         updateBudgetExplorer();
+
+        // 19. STARLIGHT READING PROGRESS BAR, BACK-TO-TOP & GENTLE PIXIE CLICK SPARKS
+        function updateScrollChrome() {
+            const bar = document.getElementById('scroll-lantern-bar');
+            const topBtn = document.getElementById('back-to-top-btn');
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const y = window.scrollY || window.pageYOffset || 0;
+            if (bar && docH > 0) {
+                bar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(1) + '%';
+            }
+            if (topBtn) {
+                if (y > 520) {
+                    topBtn.classList.remove('hidden');
+                    topBtn.classList.add('flex');
+                } else {
+                    topBtn.classList.add('hidden');
+                    topBtn.classList.remove('flex');
+                }
+            }
+        }
+        window.addEventListener('scroll', updateScrollChrome, { passive: true });
+        updateScrollChrome();
+
+        document.addEventListener('click', (e) => {
+            if (!calmModeActive && !prefersReducedMotion && ctx && e.target.tagName !== 'CANVAS') {
+                for (let i = 0; i < 8; i++) sparks.push(new Spark(e.clientX, e.clientY));
+            }
+        });
+
+        // 20. ENCHANTED RIDE HEIGHT RULER (WDW + UNIVERSAL)
+        const rideHeightCatalog = [
+            { name: 'Peter Pan\'s Flight & Frozen Ever After', park: 'Magic Kingdom', min: 0, rs: false, vibe: 'Gentle Magic' },
+            { name: 'Tomorrowland Speedway (Drive w/ Adult)', park: 'Magic Kingdom', min: 32, rs: false, vibe: 'Gentle' },
+            { name: 'The Barnstormer', park: 'Magic Kingdom', min: 35, rs: true, vibe: 'First Coaster' },
+            { name: 'Seven Dwarfs Mine Train', park: 'Magic Kingdom', min: 38, rs: true, vibe: 'Family Coaster' },
+            { name: 'Tiana\'s Bayou Adventure & Big Thunder', park: 'Magic Kingdom', min: 40, rs: true, vibe: 'Moderate Thrill' },
+            { name: 'Space Mountain', park: 'Magic Kingdom', min: 44, rs: true, vibe: 'Dark Coaster' },
+            { name: 'TRON Lightcycle / Run', park: 'Magic Kingdom', min: 48, rs: true, vibe: 'High Thrill' },
+            { name: 'Alien Swirling Saucers', park: 'Hollywood Studios', min: 32, rs: true, vibe: 'Playful Spin' },
+            { name: 'Slinky Dog Dash', park: 'Hollywood Studios', min: 38, rs: true, vibe: 'Family Coaster' },
+            { name: 'Star Wars: Rise of the Resistance', park: 'Hollywood Studios', min: 40, rs: true, vibe: 'Immersive Epic' },
+            { name: 'Tower of Terror & Star Tours', park: 'Hollywood Studios', min: 40, rs: true, vibe: 'High Thrill' },
+            { name: 'Rock \'n\' Roller Coaster (The Muppets)', park: 'Hollywood Studios', min: 48, rs: true, vibe: 'Launch Coaster' },
+            { name: 'Remy\'s Ratatouille & Living with the Land', park: 'EPCOT', min: 0, rs: false, vibe: 'Gentle 4D / Boat' },
+            { name: 'Soarin\' Across America & Test Track', park: 'EPCOT', min: 40, rs: true, vibe: 'Moderate Thrill' },
+            { name: 'Guardians of the Galaxy: Cosmic Rewind', park: 'EPCOT', min: 42, rs: true, vibe: 'Smooth Spin Coaster' },
+            { name: 'Kilimanjaro Safaris & Na\'vi River Journey', park: 'Animal Kingdom', min: 0, rs: false, vibe: 'Calm Nature' },
+            { name: 'Kali River Rapids', park: 'Animal Kingdom', min: 38, rs: true, vibe: 'Splash Raft' },
+            { name: 'Avatar Flight of Passage & Expedition Everest', park: 'Animal Kingdom', min: 44, rs: true, vibe: 'High Thrill' },
+            { name: 'Yoshi\'s Adventure (Epic Universe)', park: 'Universal', min: 34, rs: true, vibe: 'Gentle Scenic' },
+            { name: 'Mario Kart & Hiccup\'s Wing Gliders', park: 'Universal', min: 40, rs: true, vibe: 'Family Thrill' },
+            { name: 'Battle at the Ministry & Escape from Gringotts', park: 'Universal', min: 40, rs: true, vibe: 'Immersive Thrill' },
+            { name: 'Hagrid\'s Motorbike & Stardust Racers', park: 'Universal', min: 48, rs: true, vibe: 'Epic Coaster' },
+            { name: 'Monsters Unchained (Dark Universe)', park: 'Universal', min: 48, rs: true, vibe: 'Intense Dark Ride' },
+            { name: 'Jurassic World VelociCoaster', park: 'Universal', min: 51, rs: true, vibe: 'Extreme Thrill' }
+        ];
+
+        function renderHeightChecker() {
+            const inches = Number(document.getElementById('height-slider')?.value || 42);
+            const name = (document.getElementById('height-child-name')?.value || 'Your Explorer').trim() || 'Your Explorer';
+            const filter = document.getElementById('height-park-filter')?.value || 'all';
+            const ft = Math.floor(inches / 12);
+            const rem = inches % 12;
+
+            const disp = document.getElementById('height-slider-display');
+            if (disp) disp.textContent = `${inches}" (${ft} ft ${rem} in)`;
+
+            const list = filter === 'all' ? rideHeightCatalog : rideHeightCatalog.filter(r => r.park === filter);
+            const unlocked = list.filter(r => inches >= r.min).length;
+            const summary = document.getElementById('height-unlock-summary');
+            if (summary) summary.textContent = `★ ${name} unlocked ${unlocked} of ${list.length} featured attractions at ${inches}"!`;
+
+            const grid = document.getElementById('height-rides-grid');
+            if (!grid) return;
+            grid.innerHTML = list.map(r => {
+                const canRide = inches >= r.min;
+                const reqLabel = r.min === 0 ? 'Any Height' : `${r.min}" Min`;
+                return `
+                    <div class="rounded-2xl p-4 border transition ${canRide ? 'bg-twilight-950/90 border-forest-300/45' : 'bg-twilight-950/45 border-lantern-300/15 opacity-60'}">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider ${canRide ? 'text-forest-300' : 'text-parchment-100/50'}">${r.park}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${canRide ? 'bg-forest-400/20 text-forest-300 border border-forest-300/40' : 'bg-twilight-900 text-lantern-300/75 border border-lantern-300/25'}">${canRide ? '✓ Ready!' : reqLabel}</span>
+                        </div>
+                        <h4 class="font-fairytale text-sm font-bold text-parchment-50 mb-1">${r.name}</h4>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] text-parchment-100/75">
+                            <span>${reqLabel}</span>
+                            <span>•</span>
+                            <span>${r.vibe}</span>
+                            ${r.rs ? '<span class="text-lantern-300 font-semibold">• Rider Switch</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        renderHeightChecker();
+
+        // 21. DREAM FAIRYTALE DAY BUILDER
+        const dayPlan = {
+            morning: 'Magic Kingdom Early Entry (Fantasyland + Castle)',
+            midday: 'Resort Pool Swim & Cool Sensory Nap Break',
+            dining: 'Cinderella\'s Royal Table inside the Castle',
+            evening: 'Happily Ever After Fireworks & Main Street Lanterns'
+        };
+
+        function setDayChoice(slot, val, btnEl) {
+            dayPlan[slot] = val;
+            document.querySelectorAll('.day-g-' + slot).forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderDreamDay();
+        }
+
+        function getDreamDaySentence() {
+            return `Begin your storybook morning with ${dayPlan.morning}, slip away at midday for ${dayPlan.midday}, gather together over ${dayPlan.dining}, and close the evening under starlight with ${dayPlan.evening}.`;
+        }
+
+        function renderDreamDay() {
+            const el = document.getElementById('dream-day-story');
+            if (el) el.textContent = `"${getDreamDaySentence()}"`;
+        }
+
+        function copyDreamDay() {
+            const label = document.getElementById('copy-day-label');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(getDreamDaySentence()).then(() => {
+                    if (label) {
+                        label.textContent = 'Copied Chapter!';
+                        setTimeout(() => { label.textContent = 'Copy Chapter Text'; }, 2200);
+                    }
+                }).catch(() => {});
+            }
+        }
+
+        function sendDreamDayToQuote() {
+            prefillRealmQuote('Walt Disney World Resort');
+            const notes = document.getElementById('quote-notes');
+            if (notes) notes.value = `My Dream Fairytale Day Builder:\n${getDreamDaySentence()}`;
+        }
+        renderDreamDay();
+
+        // 22. 12-MONTH BEST TIME TO GO GLOW CALENDAR
+        const seasonMonths = [
+            { m: 'Jan', name: 'January', crowd: 'Calm (After Jan 5)', weather: '60°–72°F Crisp', fest: 'EPCOT Festival of the Arts', events: 'WDW Marathon Weekend & Marvel Day at Sea', verdict: 'One of the absolute best months for cool air, colorful chalk art at EPCOT, and gentle sensory pacing!' },
+            { m: 'Feb', name: 'February', crowd: 'Calm – Moderate', weather: '62°–74°F Mild', fest: 'EPCOT Festival of the Arts', events: 'Princess Half Marathon & Early Spring Promos', verdict: 'Gorgeous jacket-weather mornings and lower humidity—just avoid Presidents\' Day weekend for calmest queues.' },
+            { m: 'Mar', name: 'March', crowd: 'Lively Spring Break', weather: '68°–79°F Sunny', fest: 'Flower & Garden Festival', events: 'Character Topiaries & Outdoor Kitchens', verdict: 'EPCOT blooms in full technicolor! Kenzie locks in Early Entry & Lightning Lane strategies to glide past Spring Break crowds.' },
+            { m: 'Apr', name: 'April', crowd: 'Moderate (Post-Easter)', weather: '72°–83°F Warm', fest: 'Flower & Garden Festival', events: 'Late-April Sweet Spot & DCL Bahamas Sun', verdict: 'Late April (after Easter week) brings warm pool days, blooming Disney topiaries, and comfortable spring crowds.' },
+            { m: 'May', name: 'May', crowd: 'Moderate', weather: '77°–87°F Warm', fest: 'Flower & Garden Festival', events: 'May the 4th at Galaxy\'s Edge & Early Summer Deals', verdict: 'Early-to-mid May before Memorial Day is a hidden gem for families wanting sunny pool weather before summer heat peaks.' },
+            { m: 'Jun', name: 'June', crowd: 'Moderate – Busy', weather: '82°–91°F Tropical', fest: 'Summer Park Magic', events: 'Extended Park Hours & Water Park Fun', verdict: 'Long park hours + midday resort pool breaks make summer shine—great time for Deluxe Villas & afternoon swims!' },
+            { m: 'Jul', name: 'July', crowd: 'Moderate – Festive', weather: '83°–92°F Tropical', fest: 'Summer Park Magic', events: '4th of July 360° Fireworks & Alaska Cruises', verdict: 'Surprisingly steady waits outside July 4 week, and peak season for unforgettable Disney Wonder Alaska glacier sailings!' },
+            { m: 'Aug', name: 'August', crowd: 'Calm (Late August!)', weather: '83°–92°F Tropical', fest: 'Food & Wine Festival Begins', events: 'Mickey\'s Not-So-Scary Halloween Party Debuts!', verdict: 'Late August is one of the lowest-crowd windows of the entire year once schools resume—plus Halloween magic starts early!' },
+            { m: 'Sep', name: 'September', crowd: 'Calmest Month!', weather: '80°–89°F Warm', fest: 'EPCOT Food & Wine Festival', events: 'Halloween Parties & Halloween on the High Seas', verdict: 'Hands-down the lowest theme park crowds and best resort room rates of the year—dream month for sensory-friendly families!' },
+            { m: 'Oct', name: 'October', crowd: 'Moderate – Festive', weather: '75°–84°F Pleasant', fest: 'EPCOT Food & Wine Festival', events: 'Peak Halloween Magic & Fall Cruises', verdict: 'Spooky lanterns down Main Street, crisp evenings, and prime Food & Wine tasting—book 6+ months ahead for best rooms!' },
+            { m: 'Nov', name: 'November', crowd: 'Calm (Early Nov)', weather: '68°–78°F Ideal', fest: 'Food & Wine → Holidays', events: 'Very Merry Christmas Party & Very Merrytime Cruises', verdict: 'The first two weeks of November deliver sparkling Christmas decor, gingerbread houses, mild temps, and manageable crowds!' },
+            { m: 'Dec', name: 'December', crowd: 'Moderate → Peak Holiday', weather: '62°–73°F Cozy', fest: 'Festival of the Holidays', events: 'Candlelight Processional & Holiday Fireworks', verdict: 'Early December (Dec 1–16) is pure fairytale Christmas wonder without Christmas Week crowds—truly unforgettable!' }
+        ];
+        let selectedSeasonIdx = 8; // Default: September (Calmest Month!)
+
+        function renderSeasonCalendar() {
+            const pills = document.getElementById('season-month-pills');
+            const card = document.getElementById('season-detail-card');
+            if (!pills || !card) return;
+            pills.innerHTML = seasonMonths.map((item, idx) => `
+                <button type="button" onclick="selectSeasonMonth(${idx})" class="py-2.5 px-3 rounded-xl text-xs font-bold transition border ${idx === selectedSeasonIdx ? 'bg-lantern-400 text-twilight-950 border-lantern-300 shadow-lg' : 'bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border-lantern-300/30'}">${item.m}</button>
+            `).join('');
+            const s = seasonMonths[selectedSeasonIdx];
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-lantern-300/20">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Monthly Concierge Snapshot</span>
+                        <h4 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50">${s.name} at Walt Disney World &amp; Sea</h4>
+                    </div>
+                    <button type="button" onclick="planSeasonMonth('${s.name}')" class="btn-lantern font-bold px-5 py-2.5 rounded-xl text-xs">Plan a ${s.name} Trip →</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+                    <div class="bg-twilight-900/80 border border-forest-300/30 p-4 rounded-2xl"><strong class="text-forest-300 block uppercase text-[10px] mb-1">Crowd Feel</strong><span class="text-parchment-50 font-semibold">${s.crowd}</span></div>
+                    <div class="bg-twilight-900/80 border border-lantern-300/30 p-4 rounded-2xl"><strong class="text-lantern-300 block uppercase text-[10px] mb-1">Orlando Weather</strong><span class="text-parchment-50 font-semibold">${s.weather}</span></div>
+                    <div class="bg-twilight-900/80 border border-castle-400/30 p-4 rounded-2xl"><strong class="text-castle-400 block uppercase text-[10px] mb-1">EPCOT Festival</strong><span class="text-parchment-50 font-semibold">${s.fest}</span></div>
+                    <div class="bg-twilight-900/80 border border-lantern-300/30 p-4 rounded-2xl"><strong class="text-lantern-300 block uppercase text-[10px] mb-1">Highlights</strong><span class="text-parchment-50 font-semibold">${s.events}</span></div>
+                </div>
+                <p class="text-xs sm:text-sm text-parchment-100/90 leading-relaxed bg-twilight-900/65 p-4 rounded-2xl border border-lantern-300/20">
+                    <strong class="text-lantern-300"><i class="fa-solid fa-sparkles mr-1.5"></i>Kenzie's Verdict:</strong> ${s.verdict}
+                </p>
+            `;
+        }
+
+        function selectSeasonMonth(idx) {
+            selectedSeasonIdx = idx;
+            renderSeasonCalendar();
+        }
+
+        function planSeasonMonth(monthName) {
+            prefillRealmQuote('Walt Disney World Resort');
+            const d = document.getElementById('quote-dates');
+            if (d) d.value = `${monthName} (Flexible)`;
+        }
+        renderSeasonCalendar();
+
+        // 23. MAGIC TRIVIA QUEST & FAIRY GODFATHER TIP DECK
+        const triviaQuestions = [
+            { q: 'How many days before check-in do Walt Disney World dining reservations open?', opts: ['30 Days', '60 Days', '90 Days', '180 Days'], ans: 1, fact: 'Dining & Enchanting Extras open 60 days prior at 6:00 AM ET—and Disney Resort guests can book their whole stay (up to 10 days) all at once!' },
+            { q: 'Which Disney Cruise Line perk lets your servers remember your kids\' allergies & favorite drinks every night?', opts: ['Express Dining', 'Rotational Dining', 'Captain\'s Table', 'Deck Buffets'], ans: 1, fact: 'With Rotational Dining, you explore 3 themed dining rooms while your exact same serving team follows you every evening!' },
+            { q: 'Which Universal Orlando hotels include FREE Unlimited Express Pass for Studios & Islands of Adventure?', opts: ['Cabana Bay & Endless Summer', 'Portofino Bay, Hard Rock & Royal Pacific', 'Stella Nova & Terra Luna', 'All Value Hotels'], ans: 1, fact: 'Staying at Loews Portofino Bay, Hard Rock Hotel, or Loews Royal Pacific gives every room guest Unlimited Express Pass on both check-in and check-out days!' },
+            { q: 'What is the refundable deposit required to lock in a standard Walt Disney World vacation package?', opts: ['$200', '$500', '$1,000', '50% Down'], ans: 0, fact: 'Just a $200 refundable deposit locks in your room and tickets, with flexible interest-free payments until 30 days before check-in!' },
+            { q: 'Which Disney Resort is famous for fresh Mickey beignets and a super-compact, sensory-friendly layout?', opts: ['Caribbean Beach', 'Port Orleans – French Quarter', 'Coronado Springs', 'Saratoga Springs'], ans: 1, fact: 'Port Orleans – French Quarter has a single bus stop, peaceful cobblestone courtyards, and freshly fried (and gluten-free!) Mickey beignets.' },
+            { q: 'Which EPCOT attraction takes you on a smooth rotating chase through space to classic hit songs?', opts: ['Test Track', 'Spaceship Earth', 'Guardians of the Galaxy: Cosmic Rewind', 'Mission: SPACE'], ans: 2, fact: 'Cosmic Rewind features 6 possible classic rock songs—so every ride feels like a brand-new mixtape!' }
+        ];
+        let triviaIdx = 0, triviaScore = 0, triviaAnswered = false;
+
+        function renderTrivia() {
+            const qEl = document.getElementById('trivia-question-text');
+            const optsEl = document.getElementById('trivia-options-box');
+            const prog = document.getElementById('trivia-progress-badge');
+            const scoreEl = document.getElementById('trivia-score-badge');
+            const fb = document.getElementById('trivia-feedback-box');
+            if (!qEl || !optsEl) return;
+
+            if (scoreEl) scoreEl.textContent = `Score: ${triviaScore} / ${triviaQuestions.length}`;
+            if (triviaIdx >= triviaQuestions.length) {
+                const rank = triviaScore >= 5 ? 'Royal Imagineer ★' : (triviaScore >= 3 ? 'Lantern Scholar' : 'Curious Explorer');
+                if (prog) prog.textContent = 'Quest Complete!';
+                qEl.textContent = `You earned the rank of ${rank}! (${triviaScore} of ${triviaQuestions.length} Correct)`;
+                optsEl.innerHTML = `<button type="button" onclick="restartTrivia()" class="btn-lantern font-bold px-6 py-3 rounded-xl text-xs">Play Trivia Again</button>`;
+                if (fb) fb.classList.add('hidden');
+                return;
+            }
+            triviaAnswered = false;
+            const item = triviaQuestions[triviaIdx];
+            if (prog) prog.textContent = `Question ${triviaIdx + 1} of ${triviaQuestions.length}`;
+            qEl.textContent = item.q;
+            if (fb) fb.classList.add('hidden');
+            optsEl.innerHTML = item.opts.map((opt, idx) => `
+                <button type="button" onclick="answerTrivia(${idx}, this)" class="trivia-opt-btn w-full text-left bg-twilight-900/90 hover:bg-twilight-800 border border-lantern-300/30 hover:border-lantern-300/70 rounded-xl px-4 py-3 font-semibold text-parchment-50 transition">${opt}</button>
+            `).join('');
+        }
+
+        function answerTrivia(choiceIdx, btnEl) {
+            if (triviaAnswered) return;
+            triviaAnswered = true;
+            const item = triviaQuestions[triviaIdx];
+            const isCorrect = choiceIdx === item.ans;
+            if (isCorrect) {
+                triviaScore++;
+                if (btnEl) btnEl.classList.add('border-forest-300', 'bg-forest-900/60', 'text-forest-300');
+                if (ambiencePlaying) playWishArpeggio();
+            } else {
+                if (btnEl) btnEl.classList.add('border-red-400/70', 'bg-red-950/40');
+            }
+            const scoreEl = document.getElementById('trivia-score-badge');
+            if (scoreEl) scoreEl.textContent = `Score: ${triviaScore} / ${triviaQuestions.length}`;
+            const fb = document.getElementById('trivia-feedback-box');
+            const fbt = document.getElementById('trivia-feedback-text');
+            const nextBtn = document.getElementById('trivia-next-btn');
+            if (fbt) fbt.innerHTML = `<strong class="${isCorrect ? 'text-forest-300' : 'text-lantern-300'}">${isCorrect ? '★ Spot On!' : 'Nice Try!'}</strong> ${item.fact}`;
+            if (nextBtn) nextBtn.textContent = triviaIdx === triviaQuestions.length - 1 ? 'See My Rank →' : 'Next Question →';
+            if (fb) fb.classList.remove('hidden');
+        }
+
+        function nextTriviaQuestion() {
+            triviaIdx++;
+            renderTrivia();
+        }
+
+        function restartTrivia() {
+            triviaIdx = 0;
+            triviaScore = 0;
+            renderTrivia();
+        }
+        renderTrivia();
+
+        const magicTipCards = [
+            { t: 'Free Ice Water Anywhere', b: 'Any Walt Disney World Quick-Service window with a soda fountain will happily hand you complimentary cups of cold filtered ice water—no purchase needed!' },
+            { t: 'Upstairs Quiet Lunch Hack', b: 'At Magic Kingdom\'s Columbia Harbour House, carry your tray upstairs—it\'s air-conditioned, tucked away, and feels worlds calmer than the main park paths.' },
+            { t: '30-Day Existing Booking Transfer', b: 'Booked a Disney trip directly within the last 30 days and haven\'t paid in full? You can transfer it to Kenzie in minutes for $0 and unlock full concierge planning!' },
+            { t: 'Free Resort Celebration Buttons', b: 'Stop by your resort front desk or Guest Relations for complimentary "1st Visit", "Happy Birthday", or "I\'m Celebrating!" buttons—Cast Members love adding extra pixie dust!' },
+            { t: 'Cruise Embarkation Swim Bag', b: 'Your checked cruise luggage arrives at your stateroom later in the afternoon—pack swimsuits, sunscreen & medications in a light carry-on so kids can hit the AquaDuck right away!' },
+            { t: 'Gideon\'s Virtual Queue Secret', b: 'Walk straight to Gideon\'s Bakehouse the minute you arrive at Disney Springs to join their text-message virtual queue, then dine or shop while your turn counts down.' },
+            { t: 'Magic Kingdom Post-Fireworks Magic', b: 'Skip the crowded exit rush right after fireworks—grab a treat on Main Street and linger 30 minutes to catch the enchanting "Kiss Goodnight" castle sparkle show!' },
+            { t: 'SeaBase Sensory Sanctuary', b: 'Overstimulated at EPCOT? Step inside the dimly lit SeaBase Aquarium (entrance through The Seas exit) to peacefully watch manatees, sea turtles, and gentle rays.' }
+        ];
+        let lastTipIdx = -1;
+
+        function drawMagicTipCard() {
+            let idx = Math.floor(Math.random() * magicTipCards.length);
+            if (idx === lastTipIdx) idx = (idx + 1) % magicTipCards.length;
+            lastTipIdx = idx;
+            const c = magicTipCards[idx];
+            const t = document.getElementById('tip-card-title');
+            const b = document.getElementById('tip-card-body');
+            if (t) t.textContent = c.t;
+            if (b) b.textContent = `"${c.b}"`;
+            if (ambiencePlaying) playSingleChimeNote(659.25, 0.04);
+        }
     </script>
 </body>
 </html>
