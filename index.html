@@ -312,6 +312,58 @@
             box-shadow: 0 0 22px rgba(255, 209, 102, 0.32);
         }
 
+        /* Smooth Anchor Offset Below Sticky Header */
+        section[id], div[id] {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* Golden Lantern Hour Atmosphere Mood */
+        body.golden-mode {
+            --glow-intensity: 0.95;
+            --glow-spread: 52px;
+            background-color: #12162e;
+        }
+        body.golden-mode .lantern-card {
+            border-color: rgba(255, 209, 102, 0.48);
+        }
+
+        /* Hidden Scavenger Hunt Mini-Lanterns */
+        .hidden-lantern-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 9999px;
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            color: #ffd166;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.28);
+        }
+        .hidden-lantern-btn:hover {
+            background: rgba(255, 209, 102, 0.28);
+            transform: scale(1.06);
+            box-shadow: 0 0 26px rgba(255, 209, 102, 0.55);
+        }
+        .hidden-lantern-btn.found {
+            background: rgba(45, 212, 191, 0.18);
+            border-color: rgba(94, 234, 212, 0.55);
+            color: #5eead4;
+            box-shadow: none;
+        }
+
+        /* Fortune Wheel Smooth Rotation */
+        #fortune-wheel-rotator {
+            transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1);
+            transform-origin: center center;
+        }
+        body.calm-mode #fortune-wheel-rotator {
+            transition: transform 0.8s ease-out;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 9px; }
         ::-webkit-scrollbar-track { background: #070b19; }
@@ -380,9 +432,13 @@
                         <i class="fa-solid fa-calendar-check text-lantern-400 text-xs"></i>
                         <span>Dates</span>
                     </a>
+                    <a href="#magic-studio" onclick="switchPage('home', 'magic-studio'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5 text-lantern-300 font-semibold">
+                        <i class="fa-solid fa-wand-sparkles text-lantern-300 text-xs"></i>
+                        <span>Magic Studio</span>
+                    </a>
                     <a href="#itineraries-faq" onclick="switchPage('home', 'itineraries-faq'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-map text-lantern-400 text-xs"></i>
-                        <span>Itineraries &amp; FAQ</span>
+                        <span>FAQ</span>
                     </a>
                     <a href="#meet-kenzie" onclick="switchPage('home', 'meet-kenzie'); return false;" class="hover:text-lantern-300 transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-feather-pointed text-lantern-400 text-xs"></i>
@@ -394,16 +450,21 @@
                     </a>
                 </nav>
 
-                <!-- Right Controls: Calm Mode, Twilight Chimes, Mobile Menu & Primary Quote CTA -->
-                <div class="flex items-center gap-2">
+                <!-- Right Controls: Atmosphere Mood, Calm Mode, Soundscape, Quote & Mobile Menu -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="mood-toggle-btn" onclick="toggleGoldenMood()" aria-pressed="false" class="hidden sm:flex bg-twilight-900/90 hover:bg-twilight-800 text-lantern-300 border border-lantern-300/35 px-2.5 py-2 rounded-xl text-xs font-semibold items-center gap-1.5 transition shadow-sm" title="Switch between Starlight and Golden Lantern Hour atmosphere">
+                        <i id="mood-toggle-icon" class="fa-solid fa-stars text-lantern-300"></i>
+                        <span id="mood-toggle-label" class="hidden 2xl:inline">Starlight</span>
+                    </button>
+
                     <button type="button" id="calm-mode-btn" onclick="toggleCalmMode()" aria-pressed="false" class="bg-twilight-900/90 hover:bg-twilight-800 text-forest-300 border border-forest-300/35 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Pause fireflies and floating motion for sensory comfort">
                         <i id="calm-mode-icon" class="fa-solid fa-feather text-forest-300"></i>
                         <span id="calm-mode-label" class="hidden md:inline">Calm Mode</span>
                     </button>
 
-                    <button type="button" id="sound-toggle-btn" onclick="toggleTwilightAmbience()" class="bg-twilight-900/90 hover:bg-twilight-800 text-lantern-200 border border-lantern-300/35 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Toggle soft evening forest chimes">
+                    <button type="button" id="sound-toggle-btn" onclick="toggleTwilightAmbience()" class="bg-twilight-900/90 hover:bg-twilight-800 text-lantern-200 border border-lantern-300/35 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Cycle soft audio soundscape: Off, Forest Harp, or Ocean Waves">
                         <i id="sound-toggle-icon" class="fa-solid fa-volume-xmark text-lantern-400"></i>
-                        <span id="sound-toggle-label" class="hidden md:inline">Chimes: Off</span>
+                        <span id="sound-toggle-label" class="hidden md:inline">Sound: Off</span>
                     </button>
 
                     <a href="#quote-request" onclick="switchPage('home', 'quote-request'); return false;" class="btn-lantern font-bold px-3 sm:px-4 py-2 rounded-xl text-xs tracking-wide flex items-center gap-1.5">
@@ -442,6 +503,12 @@
                     </a>
                     <a href="#booking-calculator" onclick="closeMobileMenu(); switchPage('home', 'booking-calculator'); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 border border-lantern-300/25 rounded-xl px-3.5 py-2.5 flex items-center gap-2 text-parchment-100">
                         <i class="fa-solid fa-calendar-check text-lantern-400"></i><span>Booking Dates</span>
+                    </a>
+                    <a href="#lantern-sky" onclick="closeMobileMenu(); switchPage('home', 'lantern-sky'); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 border border-lantern-300/40 rounded-xl px-3.5 py-2.5 flex items-center gap-2 text-lantern-300">
+                        <i class="fa-solid fa-fire text-lantern-300"></i><span>Lantern Sky &amp; Fireworks</span>
+                    </a>
+                    <a href="#magic-studio" onclick="closeMobileMenu(); switchPage('home', 'magic-studio'); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 border border-lantern-300/40 rounded-xl px-3.5 py-2.5 flex items-center gap-2 text-lantern-300">
+                        <i class="fa-solid fa-wand-sparkles text-lantern-300"></i><span>Magic Studio &amp; Games</span>
                     </a>
                     <a href="#itineraries-faq" onclick="closeMobileMenu(); switchPage('home', 'itineraries-faq'); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 border border-lantern-300/25 rounded-xl px-3.5 py-2.5 flex items-center gap-2 text-parchment-100">
                         <i class="fa-solid fa-map text-lantern-400"></i><span>Itineraries &amp; FAQ</span>
@@ -726,6 +793,67 @@
                         <p id="wish-response-text" class="font-storybook italic text-xl sm:text-2xl text-parchment-50 leading-relaxed">
                             "May your evenings be filled with castle starlight and unhurried joy—while every dining table, park pass, and itinerary detail is handled quietly behind the scenes for you."
                         </p>
+                        <div class="mt-4 flex justify-center">
+                            <button type="button" id="hidden-lantern-1" onclick="findHiddenLantern(1, this)" class="hidden-lantern-btn" title="Hidden Scavenger Hunt Lantern #1">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Hidden Lantern #1</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 2B: INTERACTIVE FLOATING SKY LANTERNS & FIREWORKS STUDIO  -->
+            <!-- ================================================================= -->
+            <section id="lantern-sky" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-twilight-900 via-twilight-950 to-twilight-900 border-b border-lantern-300/20 relative overflow-hidden">
+                <div class="max-w-6xl mx-auto relative z-10">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <div class="inline-flex items-center gap-2 bg-lantern-400/15 border border-lantern-300/40 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.22em] text-lantern-300 font-semibold mb-3">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Interactive Twilight Canvas • Tap the Sky for Fireworks!</span>
+                        </div>
+                        <h2 class="font-fairytale text-3xl sm:text-5xl font-bold text-parchment-50 text-lantern-glow">
+                            Release a Floating Sky Lantern
+                        </h2>
+                        <p class="font-storybook text-xl sm:text-2xl text-parchment-100/85 mt-2">
+                            Send a vacation dream drifting into the starry Castle Bound sky—or tap anywhere on the canvas to launch your own twilight fireworks show!
+                        </p>
+                    </div>
+
+                    <div class="lantern-card rounded-3xl overflow-hidden border-2 border-lantern-300/45">
+                        <!-- Live Interactive Canvas Sky -->
+                        <div class="relative w-full h-[320px] sm:h-[400px] bg-gradient-to-b from-[#040712] via-[#0c1430] to-[#1a1842] select-none overflow-hidden">
+                            <canvas id="lantern-sky-canvas" class="w-full h-full block cursor-crosshair" aria-label="Interactive starry sky with floating wish lanterns and tap-to-launch fireworks"></canvas>
+                            <div class="absolute top-3 left-3 bg-twilight-950/75 backdrop-blur-md border border-lantern-300/35 px-3 py-1.5 rounded-xl text-[11px] text-lantern-200 pointer-events-none">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lantern-300 mr-1.5"></i>Click or tap anywhere in the sky for fireworks!
+                            </div>
+                            <div id="sky-lantern-count-badge" class="absolute top-3 right-3 bg-twilight-950/75 backdrop-blur-md border border-forest-300/40 px-3 py-1.5 rounded-xl text-[11px] text-forest-300 font-semibold pointer-events-none">
+                                <i class="fa-solid fa-fire-flame-curved mr-1"></i><span id="sky-lantern-counter">6</span> Lanterns Drifting
+                            </div>
+                        </div>
+
+                        <!-- Wish Release Controls -->
+                        <div class="p-5 sm:p-6 bg-twilight-950/95 border-t border-lantern-300/25 flex flex-col lg:flex-row items-stretch lg:items-center gap-3.5">
+                            <input type="text" id="sky-wish-input" maxlength="48" placeholder="Type your vacation wish (e.g., Maya's 1st Castle Trip!)" class="flex-1 bg-twilight-900/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-4 py-3 text-sm text-parchment-50 placeholder:text-parchment-100/45" onkeydown="if (event.key === 'Enter') { event.preventDefault(); releaseUserLantern(); }">
+
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="selectLanternColor('gold', this)" class="sky-color-btn active px-3 py-2.5 rounded-xl text-xs font-bold border border-lantern-300 bg-lantern-400/20 text-lantern-200 transition">Gold</button>
+                                <button type="button" onclick="selectLanternColor('teal', this)" class="sky-color-btn px-3 py-2.5 rounded-xl text-xs font-semibold border border-forest-300/40 bg-twilight-900 text-forest-300 transition">Teal</button>
+                                <button type="button" onclick="selectLanternColor('amethyst', this)" class="sky-color-btn px-3 py-2.5 rounded-xl text-xs font-semibold border border-castle-400/40 bg-twilight-900 text-castle-400 transition">Amethyst</button>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <button type="button" onclick="releaseUserLantern()" class="btn-lantern font-bold px-5 py-3 rounded-xl text-xs inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    <span>Release Lantern</span>
+                                </button>
+                                <button type="button" onclick="launchFireworksFinale()" class="bg-castle-700/80 hover:bg-castle-600 text-parchment-50 border border-castle-400/50 font-bold px-4 py-3 rounded-xl text-xs inline-flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-burst text-lantern-300"></i>
+                                    <span>Fireworks Finale</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1006,6 +1134,12 @@
                         <p class="font-storybook text-xl sm:text-2xl text-parchment-100/85 mt-3 leading-relaxed">
                             Explore all four Theme Parks, two Water Parks, Disney Springs, neighborhood-grouped Resorts, Deluxe Villas, and essential park technology. Select any realm tab below:
                         </p>
+                        <div class="mt-4 flex justify-center">
+                            <button type="button" id="hidden-lantern-2" onclick="findHiddenLantern(2, this)" class="hidden-lantern-btn" title="Hidden Scavenger Hunt Lantern #2">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Hidden Lantern #2</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Interactive WDW Realm Filter Tabs (8 Tabs — All Wired & Verified) -->
@@ -2883,12 +3017,16 @@
                         </div>
 
                         <div class="pt-5 border-t border-forest-300/20 flex flex-wrap items-center justify-between gap-4 text-xs">
-                            <a href="#booking-calculator" onclick="switchPage('home', 'booking-calculator'); setTimeout(() => switchCalcMode('dcl'), 80); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 text-forest-300 border border-forest-300/40 px-4 py-2.5 rounded-xl font-semibold inline-flex items-center gap-2 transition">
+                            <a href="#booking-calculator" onclick="openDclCalculator(); return false;" class="bg-twilight-900/90 hover:bg-twilight-800 text-forest-300 border border-forest-300/40 px-4 py-2.5 rounded-xl font-semibold inline-flex items-center gap-2 transition">
                                 <i class="fa-solid fa-calendar-check"></i><span>Calculate My Cruise Check-In Dates</span>
                             </a>
                             <a href="#quote-request" onclick="prefillRealmQuote('Disney Cruise Line / Ocean Voyage'); return false;" class="btn-lantern font-bold px-5 py-2.5 rounded-xl inline-flex items-center gap-2">
                                 <i class="fa-solid fa-ship"></i><span>Plan My Disney Cruise Quote →</span>
                             </a>
+                            <button type="button" id="hidden-lantern-3" onclick="findHiddenLantern(3, this)" class="hidden-lantern-btn" title="Hidden Scavenger Hunt Lantern #3">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Hidden Lantern #3</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -3028,6 +3166,10 @@
                             <a href="#quote-request" onclick="prefillRealmQuote('Universal Orlando / Resort Escape'); return false;" class="btn-lantern font-bold px-5 py-2.5 rounded-xl inline-flex items-center gap-2">
                                 <i class="fa-solid fa-crown"></i><span>Request a Universal / Split-Stay Quote →</span>
                             </a>
+                            <button type="button" id="hidden-lantern-4" onclick="findHiddenLantern(4, this)" class="hidden-lantern-btn" title="Hidden Scavenger Hunt Lantern #4">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Hidden Lantern #4</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -3202,6 +3344,273 @@
                         <div id="calc-milestones-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             <!-- Populated dynamically by JavaScript -->
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 3D: THE LANTERN PLAYGROUND & MAGIC STUDIO (5 TOOLS)       -->
+            <!-- ================================================================= -->
+            <section id="magic-studio" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-twilight-950 via-twilight-900 to-twilight-950 border-t border-lantern-300/30 relative overflow-hidden">
+                <div class="max-w-6xl mx-auto relative z-10">
+
+                    <div class="text-center max-w-4xl mx-auto mb-10">
+                        <div class="inline-flex items-center gap-2 bg-lantern-400/15 border border-lantern-300/45 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.22em] text-lantern-300 font-semibold mb-3">
+                            <i class="fa-solid fa-wand-sparkles"></i>
+                            <span>Interactive Family Playground • Free Magic Tools</span>
+                        </div>
+                        <h2 class="font-fairytale text-3xl sm:text-5xl font-bold text-parchment-50 text-lantern-glow leading-tight">
+                            The Lantern Magic Studio
+                        </h2>
+                        <p class="font-storybook text-xl sm:text-2xl text-parchment-100/85 mt-3">
+                            Design a downloadable countdown poster, discover your fairytale travel personality, spin the Disney snack wheel, pack your trunk, or explore ballpark trip budgets:
+                        </p>
+                    </div>
+
+                    <!-- Magic Studio 5-Tab Bar -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8" role="tablist" aria-label="Lantern Magic Studio Tools">
+                        <button type="button" id="studio-tab-poster" role="tab" aria-selected="true" onclick="switchStudioTab('poster', this)" class="studio-tab-btn bg-lantern-400 hover:bg-lantern-300 text-twilight-950 font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition shadow-lg">
+                            <i class="fa-solid fa-image"></i><span>Countdown Poster Maker</span>
+                        </button>
+                        <button type="button" id="studio-tab-personality" role="tab" aria-selected="false" onclick="switchStudioTab('personality', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-hat-wizard"></i><span>Travel Personality Quiz</span>
+                        </button>
+                        <button type="button" id="studio-tab-wheel" role="tab" aria-selected="false" onclick="switchStudioTab('wheel', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-dharmachakra"></i><span>Magic Fortune Wheel</span>
+                        </button>
+                        <button type="button" id="studio-tab-trunk" role="tab" aria-selected="false" onclick="switchStudioTab('trunk', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-suitcase-rolling"></i><span>Pack Your Trunk</span>
+                        </button>
+                        <button type="button" id="studio-tab-budget" role="tab" aria-selected="false" onclick="switchStudioTab('budget', this)" class="studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-calculator"></i><span>Budget Explorer</span>
+                        </button>
+                    </div>
+
+                    <div class="lantern-card rounded-3xl p-6 sm:p-10 border-2 border-lantern-300/45">
+
+                        <!-- STUDIO TAB 1: DOWNLOADABLE COUNTDOWN KEEPSAKE POSTER MAKER -->
+                        <div id="studio-panel-poster" class="studio-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-5 space-y-4">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300 block">Save for Phone Lock Screen or Social Sharing</span>
+                                    <h3 class="font-fairytale text-2xl font-bold text-parchment-50 mt-1">Trip Countdown Keepsake Card</h3>
+                                </div>
+                                <div>
+                                    <label for="poster-family" class="block text-xs font-semibold uppercase tracking-wider text-lantern-200 mb-1">Family or Crew Name</label>
+                                    <input type="text" id="poster-family" value="The Skelton Family" maxlength="34" oninput="renderKeepsakePoster()" class="w-full bg-twilight-950/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-parchment-50">
+                                </div>
+                                <div>
+                                    <label for="poster-title" class="block text-xs font-semibold uppercase tracking-wider text-lantern-200 mb-1">Fairytale Trip Subtitle</label>
+                                    <input type="text" id="poster-title" value="Walt Disney World Magic Adventure" maxlength="42" oninput="renderKeepsakePoster()" class="w-full bg-twilight-950/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-parchment-50">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="poster-date" class="block text-xs font-semibold uppercase tracking-wider text-lantern-200 mb-1">Departure Date</label>
+                                        <input type="date" id="poster-date" onchange="renderKeepsakePoster()" class="w-full bg-twilight-950/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-parchment-50">
+                                    </div>
+                                    <div>
+                                        <label for="poster-backdrop" class="block text-xs font-semibold uppercase tracking-wider text-lantern-200 mb-1">Twilight Backdrop</label>
+                                        <select id="poster-backdrop" onchange="renderKeepsakePoster()" class="w-full bg-twilight-950/90 border border-lantern-300/40 focus:border-lantern-300 focus:outline-none rounded-xl px-3 py-2.5 text-xs sm:text-sm text-parchment-50">
+                                            <option value="images/wdw-magic-kingdom.jpg">Magic Kingdom Fireworks</option>
+                                            <option value="images/realm-cruise.jpg">Disney Cruise Line Voyage</option>
+                                            <option value="images/wdw-epcot.jpg">EPCOT Lagoon Fireworks</option>
+                                            <option value="images/resort-polynesian.jpg">Polynesian Tiki Beach</option>
+                                            <option value="images/resort-contemporary.jpg">Contemporary Monorail</option>
+                                            <option value="images/wdw-animal-kingdom.jpg">Animal Kingdom Tree of Life</option>
+                                            <option value="images/realm-universal.jpg">Epic Universe Portal</option>
+                                            <option value="images/wishing-well-lanterns.jpg">Twilight Wishing Well</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="pt-2 flex flex-wrap gap-3">
+                                    <button type="button" onclick="downloadKeepsakePoster()" class="btn-lantern font-bold px-6 py-3 rounded-xl text-xs inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>Download PNG Keepsake</span>
+                                    </button>
+                                    <button type="button" onclick="sharePosterToQuote()" class="bg-twilight-900 hover:bg-twilight-800 text-forest-300 border border-forest-300/40 font-semibold px-4 py-3 rounded-xl text-xs inline-flex items-center gap-2 transition">
+                                        <i class="fa-solid fa-scroll"></i>
+                                        <span>Plan This Trip</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-7">
+                                <div class="rounded-2xl overflow-hidden border-2 border-lantern-300/55 shadow-2xl bg-twilight-950">
+                                    <canvas id="keepsake-poster-canvas" width="1200" height="675" class="w-full h-auto block"></canvas>
+                                </div>
+                                <p class="text-[11px] text-parchment-100/65 text-center mt-2">Live 1200×675 HD preview — click Download PNG Keepsake to save straight to your phone or computer!</p>
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 2: FAIRYTALE TRAVEL PERSONALITY QUIZ -->
+                        <div id="studio-panel-personality" class="studio-panel hidden space-y-7">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">5 Playful Questions • Instant Storybook Archetype</span>
+                                <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-1">What's Your Fairytale Travel Personality?</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-lantern-300 block uppercase tracking-wider text-[10px]">1. Dream Park Treat</strong>
+                                    <button type="button" onclick="setPersAnswer(0,'wanderer',this)" class="pers-q0 quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Warm Mickey Beignets in a quiet courtyard</button>
+                                    <button type="button" onclick="setPersAnswer(0,'royal',this)" class="pers-q0 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Dole Whip while sprinting to the next ride</button>
+                                    <button type="button" onclick="setPersAnswer(0,'foodie',this)" class="pers-q0 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">EPCOT festival flights &amp; Gideon's cookie</button>
+                                    <button type="button" onclick="setPersAnswer(0,'captain',this)" class="pers-q0 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Free 24-hr room service Mickey Ice Cream Bar</button>
+                                </div>
+
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-forest-300 block uppercase tracking-wider text-[10px]">2. Ideal Morning Pace</strong>
+                                    <button type="button" onclick="setPersAnswer(1,'royal',this)" class="pers-q1 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">First at the turnstiles for Early Entry!</button>
+                                    <button type="button" onclick="setPersAnswer(1,'wanderer',this)" class="pers-q1 quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Slow coffee on the balcony, zero alarms</button>
+                                    <button type="button" onclick="setPersAnswer(1,'captain',this)" class="pers-q1 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Ocean breeze &amp; island hammock mornings</button>
+                                    <button type="button" onclick="setPersAnswer(1,'stargazer',this)" class="pers-q1 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Pool lounge morning, staying late past fireworks</button>
+                                </div>
+
+                                <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl space-y-2">
+                                    <strong class="text-castle-400 block uppercase tracking-wider text-[10px]">3. Favorite Twilight Moment</strong>
+                                    <button type="button" onclick="setPersAnswer(2,'stargazer',this)" class="pers-q2 quiz-opt active w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Watching Cinderella Castle glow after crowds leave</button>
+                                    <button type="button" onclick="setPersAnswer(2,'captain',this)" class="pers-q2 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Pirate Night fireworks over open ocean</button>
+                                    <button type="button" onclick="setPersAnswer(2,'foodie',this)" class="pers-q2 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Rooftop cocktails at Topolino's or Dahlia Lounge</button>
+                                    <button type="button" onclick="setPersAnswer(2,'wanderer',this)" class="pers-q2 quiz-opt w-full text-left p-2.5 rounded-xl border border-lantern-300/25 bg-twilight-900/80">Cozy Villa pajamas watching lagoon reflections</button>
+                                </div>
+                            </div>
+
+                            <!-- Live Personality Result Card -->
+                            <div id="personality-result-card" class="bg-gradient-to-br from-castle-900/85 via-twilight-950/95 to-forest-900/65 border-2 border-lantern-300/55 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 3: SPIN THE MAGICAL FORTUNE WHEEL -->
+                        <div id="studio-panel-wheel" class="studio-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-6 flex flex-col items-center">
+                                <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+                                    <!-- Top Golden Pointer -->
+                                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-lantern-300 text-2xl drop-shadow-[0_2px_10px_rgba(255,209,102,0.85)]">
+                                        <i class="fa-solid fa-caret-down"></i>
+                                    </div>
+                                    <svg id="fortune-wheel-svg" viewBox="0 0 320 320" class="w-full h-full drop-shadow-[0_0_25px_rgba(245,176,65,0.35)]">
+                                        <g id="fortune-wheel-rotator"></g>
+                                        <circle cx="160" cy="160" r="24" fill="#0d132a" stroke="#ffd166" stroke-width="4"></circle>
+                                        <text x="160" y="165" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="bold">★</text>
+                                    </svg>
+                                </div>
+                                <button type="button" id="spin-wheel-btn" onclick="spinFortuneWheel()" class="mt-6 btn-lantern font-bold px-8 py-3.5 rounded-2xl text-sm inline-flex items-center gap-2.5">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>Spin the Lantern Wheel!</span>
+                                </button>
+                            </div>
+
+                            <div class="lg:col-span-6 space-y-5">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Family Countdown Game • Pick a Wheel Deck</span>
+                                    <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-1">Magical Fortune Wheel</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="setWheelCategory('snacks', this)" class="wheel-cat-btn active bg-lantern-400 text-twilight-950 font-bold px-3.5 py-2 rounded-xl text-xs transition">Must-Try Snacks</button>
+                                    <button type="button" onclick="setWheelCategory('challenges', this)" class="wheel-cat-btn bg-twilight-900 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 py-2 rounded-xl text-xs transition">Park Day Challenges</button>
+                                    <button type="button" onclick="setWheelCategory('nights', this)" class="wheel-cat-btn bg-twilight-900 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 py-2 rounded-xl text-xs transition">Cruise &amp; Resort Nights</button>
+                                </div>
+                                <div id="wheel-result-box" class="bg-twilight-950/90 border-2 border-lantern-300/45 rounded-2xl p-6 space-y-2">
+                                    <span class="text-[11px] uppercase tracking-widest text-forest-300 font-bold block">Spin Result &amp; Kenzie's Tip</span>
+                                    <h4 id="wheel-result-title" class="font-fairytale text-xl font-bold text-lantern-200">Give the wheel a spin!</h4>
+                                    <p id="wheel-result-tip" class="text-xs sm:text-sm text-parchment-100/85 leading-relaxed">
+                                        Tap "Spin the Lantern Wheel!" to pick your family's next must-try snack, park quest, or twilight resort ritual.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 4: PACK YOUR FAIRYTALE TRUNK CHECKLIST -->
+                        <div id="studio-panel-trunk" class="studio-panel hidden space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-lantern-300/20">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-forest-300">Auto-Saves in Your Browser • Ready for Departure</span>
+                                    <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-0.5">Pack Your Fairytale Trunk</h3>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="text-right">
+                                        <span class="text-[11px] uppercase tracking-widest text-lantern-300 font-bold block">Magic Readiness</span>
+                                        <span id="trunk-progress-text" class="font-fairytale text-lg font-bold text-parchment-50">0% Packed</span>
+                                    </div>
+                                    <button type="button" onclick="resetTrunkChecklist()" class="bg-twilight-900 hover:bg-twilight-800 text-parchment-100/80 border border-lantern-300/30 px-3 py-2 rounded-xl text-xs font-semibold transition">Reset</button>
+                                </div>
+                            </div>
+
+                            <!-- Glowing Progress Bar -->
+                            <div class="w-full h-3.5 bg-twilight-950 rounded-full overflow-hidden border border-lantern-300/35">
+                                <div id="trunk-progress-bar" class="h-full bg-gradient-to-r from-lantern-500 via-lantern-300 to-forest-300 transition-all duration-300" style="width: 0%;"></div>
+                            </div>
+
+                            <div id="trunk-lists-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs sm:text-sm">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- STUDIO TAB 5: BALLPARK TRIP BUDGET EXPLORER -->
+                        <div id="studio-panel-budget" class="studio-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                            <div class="lg:col-span-7 space-y-5">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Transparent Planning • Zero Pressure</span>
+                                    <h3 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 mt-0.5">Walt Disney World Ballpark Budget Explorer</h3>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                    <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl">
+                                        <div class="flex justify-between font-bold text-lantern-200 mb-2"><span>Resort Nights</span><span id="bud-nights-val">5 Nights</span></div>
+                                        <input type="range" id="bud-nights" min="2" max="10" value="5" oninput="updateBudgetExplorer()" class="w-full accent-amber-400">
+                                    </div>
+                                    <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl">
+                                        <div class="flex justify-between font-bold text-lantern-200 mb-2"><span>Theme Park Days</span><span id="bud-days-val">4 Days</span></div>
+                                        <input type="range" id="bud-days" min="1" max="8" value="4" oninput="updateBudgetExplorer()" class="w-full accent-amber-400">
+                                    </div>
+                                    <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl">
+                                        <div class="flex justify-between font-bold text-forest-300 mb-2"><span>Adults (10+)</span><span id="bud-adults-val">2 Adults</span></div>
+                                        <input type="range" id="bud-adults" min="1" max="6" value="2" oninput="updateBudgetExplorer()" class="w-full accent-teal-400">
+                                    </div>
+                                    <div class="bg-twilight-950/80 border border-lantern-300/25 p-4 rounded-2xl">
+                                        <div class="flex justify-between font-bold text-forest-300 mb-2"><span>Kids (Ages 3–9)</span><span id="bud-kids-val">2 Kids</span></div>
+                                        <input type="range" id="bud-kids" min="0" max="6" value="2" oninput="updateBudgetExplorer()" class="w-full accent-teal-400">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                    <div>
+                                        <label for="bud-tier" class="block font-bold uppercase tracking-wider text-lantern-200 mb-1.5">Resort Tier</label>
+                                        <select id="bud-tier" onchange="updateBudgetExplorer()" class="w-full bg-twilight-950/90 border border-lantern-300/40 rounded-xl px-3.5 py-3 text-parchment-50">
+                                            <option value="value">Value Resort (Pop Century / All-Star)</option>
+                                            <option value="moderate" selected>Moderate Resort (French Quarter / Caribbean)</option>
+                                            <option value="deluxe">Deluxe Resort (Polynesian / Beach Club / Lodge)</option>
+                                            <option value="villa">Deluxe Villa Suite (Full Kitchen &amp; Laundry)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="bud-dining" class="block font-bold uppercase tracking-wider text-lantern-200 mb-1.5">Dining Style</label>
+                                        <select id="bud-dining" onchange="updateBudgetExplorer()" class="w-full bg-twilight-950/90 border border-lantern-300/40 rounded-xl px-3.5 py-3 text-parchment-50">
+                                            <option value="quick">Quick Service + Villa/Room Snacks</option>
+                                            <option value="balanced" selected>Balanced (Quick Service + 1 Table/Day)</option>
+                                            <option value="signature">Character Dining &amp; Signature Tables</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-twilight-950/90 border-2 border-lantern-300/50 rounded-3xl p-6 space-y-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-forest-300 block">Estimated Ballpark Range</span>
+                                <div id="bud-total-range" class="font-fairytale text-3xl sm:text-4xl font-bold text-lantern-300 text-lantern-glow">$4,600 – $5,700</div>
+                                <div class="space-y-2 text-xs text-parchment-100/85 border-y border-lantern-300/20 py-4">
+                                    <div class="flex justify-between"><span>Estimated Resort Stay</span><strong id="bud-resort-est" class="text-parchment-50">$1,650</strong></div>
+                                    <div class="flex justify-between"><span>Estimated Base Park Tickets</span><strong id="bud-tickets-est" class="text-parchment-50">$2,240</strong></div>
+                                    <div class="flex justify-between"><span>Estimated Dining &amp; Treats</span><strong id="bud-dining-est" class="text-parchment-50">$1,250</strong></div>
+                                </div>
+                                <p class="text-[11px] text-parchment-100/75 leading-relaxed">
+                                    <i class="fa-solid fa-sparkles text-lantern-300 mr-1"></i>Estimates vary by season and promos. Standard WDW packages lock in with just a <strong class="text-lantern-200">$200 refundable deposit</strong>—Kenzie hunts for every discount automatically!
+                                </p>
+                                <button type="button" onclick="sendBudgetToQuote()" class="w-full btn-lantern font-bold py-3 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-scroll"></i><span>Get Exact Pricing &amp; Promos From Kenzie →</span>
+                                </button>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </section>
@@ -3588,11 +3997,15 @@
                         </div>
 
                         <!-- Banner Link to Dedicated Code of Ethics Page -->
-                        <div class="pt-2">
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
                             <button type="button" onclick="switchPage('ethics', 'ethics-top')" class="inline-flex items-center gap-2.5 bg-twilight-900/90 hover:bg-twilight-800 text-forest-300 border border-forest-400/40 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition shadow-md">
                                 <i class="fa-solid fa-shield-heart text-base"></i>
                                 <span>Read Our Official Code of Ethics &amp; 13 Client Commitments</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <button type="button" id="hidden-lantern-5" onclick="findHiddenLantern(5, this)" class="hidden-lantern-btn" title="Hidden Scavenger Hunt Lantern #5">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Hidden Lantern #5</span>
                             </button>
                         </div>
                     </div>
@@ -3881,9 +4294,9 @@
                                 </h4>
                                 <ol class="space-y-2 text-xs sm:text-sm text-parchment-100/90 list-decimal list-inside">
                                     <li><strong>Me directly again</strong>, as I may have simply missed an email or voicemail.</li>
-                                    <li><strong>My Host Agency (Outside Agents):</strong> 9125 Phillips Highway, Jacksonville, FL 32256 • Phone: (904) 399-5596 • Website: outsideagents.com</li>
-                                    <li><strong>The Office of the Attorney General</strong> and/or the Florida Department of Agriculture and Consumer Services (FDACS).</li>
-                                    <li><strong>The Better Business Bureau (BBB)</strong> at bbb.org.</li>
+                                    <li><strong>My Host Agency (Outside Agents):</strong> 9125 Phillips Highway, Jacksonville, FL 32256 • Phone: <a href="tel:+19043995596" class="text-lantern-200 hover:text-lantern-300 underline underline-offset-2">(904) 399-5596</a> • Website: <a href="https://www.outsideagents.com/" target="_blank" rel="noopener noreferrer" class="text-lantern-200 hover:text-lantern-300 underline underline-offset-2">outsideagents.com</a></li>
+                                    <li><strong>The Office of the Attorney General</strong> and/or the <a href="https://www.fdacs.gov/" target="_blank" rel="noopener noreferrer" class="text-lantern-200 hover:text-lantern-300 underline underline-offset-2">Florida Department of Agriculture and Consumer Services (FDACS)</a>.</li>
+                                    <li><strong>The Better Business Bureau (BBB)</strong> at <a href="https://www.bbb.org/" target="_blank" rel="noopener noreferrer" class="text-lantern-200 hover:text-lantern-300 underline underline-offset-2">bbb.org</a>.</li>
                                 </ol>
                             </div>
                         </div>
@@ -3943,6 +4356,8 @@
                         <li><a href="#universal-guide" onclick="switchPage('home', 'universal-guide'); return false;" class="hover:text-lantern-300 transition text-castle-400">Universal &amp; Epic Universe</a></li>
                         <li><a href="#resort-matcher" onclick="switchPage('home', 'resort-matcher'); return false;" class="hover:text-lantern-300 transition">Match My Resort Quiz</a></li>
                         <li><a href="#booking-calculator" onclick="switchPage('home', 'booking-calculator'); return false;" class="hover:text-lantern-300 transition">Booking Window Calculator</a></li>
+                        <li><a href="#lantern-sky" onclick="switchPage('home', 'lantern-sky'); return false;" class="hover:text-lantern-300 transition text-lantern-300">Lantern Sky &amp; Fireworks</a></li>
+                        <li><a href="#magic-studio" onclick="switchPage('home', 'magic-studio'); return false;" class="hover:text-lantern-300 transition text-lantern-300">Magic Studio &amp; Games</a></li>
                         <li><a href="#itineraries-faq" onclick="switchPage('home', 'itineraries-faq'); return false;" class="hover:text-lantern-300 transition">Itineraries &amp; FAQ</a></li>
                         <li><a href="#meet-kenzie" onclick="switchPage('home', 'meet-kenzie'); return false;" class="hover:text-lantern-300 transition">Meet Kenzie</a></li>
                         <li><a href="#quote-request" onclick="switchPage('home', 'quote-request'); return false;" class="hover:text-lantern-300 transition text-lantern-200">Request a Quote</a></li>
@@ -3983,6 +4398,43 @@
             </div>
         </footer>
 
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- FLOATING HIDDEN LANTERN SCAVENGER HUNT PILL, TOAST & REWARD MODAL -->
+    <!-- ================================================================= -->
+    <button type="button" id="scavenger-pill" onclick="openScavengerModal()" class="fixed bottom-4 right-4 z-40 bg-twilight-950/92 hover:bg-twilight-900 border-2 border-lantern-300/60 text-lantern-200 px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl flex items-center gap-2 transition lantern-orb-glow" title="View Hidden Lantern Scavenger Hunt progress">
+        <i class="fa-solid fa-fire-flame-curved text-lantern-300"></i>
+        <span id="scavenger-pill-text">Lantern Hunt: 0 / 5</span>
+    </button>
+
+    <div id="lantern-toast" class="fixed bottom-20 right-4 z-40 hidden max-w-sm bg-twilight-950/96 border-2 border-lantern-300/70 rounded-2xl p-4 shadow-2xl text-xs text-parchment-50 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+            <strong id="lantern-toast-title" class="font-fairytale text-lantern-300 text-sm"></strong>
+            <button type="button" onclick="document.getElementById('lantern-toast').classList.add('hidden')" class="text-parchment-100/60 hover:text-lantern-200" aria-label="Dismiss notification"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p id="lantern-toast-body" class="text-parchment-100/90 leading-relaxed"></p>
+    </div>
+
+    <div id="scavenger-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-twilight-950/90 backdrop-blur-lg p-4" role="dialog" aria-modal="true" aria-labelledby="scavenger-modal-title" onclick="if (event.target === this) closeScavengerModal();">
+        <div class="relative max-w-xl w-full lantern-card rounded-3xl p-6 sm:p-8 border-2 border-lantern-300/65 shadow-2xl space-y-5">
+            <button type="button" onclick="closeScavengerModal()" aria-label="Close scavenger hunt panel" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-twilight-900 hover:bg-lantern-400 text-lantern-200 hover:text-twilight-950 border border-lantern-300/40 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-lantern-300">Site-Wide Fairytale Mini-Game</span>
+                <h3 id="scavenger-modal-title" class="font-fairytale text-2xl font-bold text-parchment-50 text-lantern-glow">Hidden Lantern Scavenger Hunt</h3>
+                <p id="scavenger-modal-sub" class="text-xs sm:text-sm text-parchment-100/85">Spot all 5 glowing golden lanterns tucked around the sanctuary to unlock insider secrets and earn your Honorary Lantern Keeper badge!</p>
+            </div>
+            <div id="scavenger-secrets-list" class="space-y-2.5 text-xs"></div>
+            <div id="scavenger-reward-box" class="hidden bg-gradient-to-r from-lantern-400/20 via-castle-700/30 to-forest-400/20 border border-lantern-300/60 rounded-2xl p-4 text-center space-y-2.5">
+                <span class="inline-block bg-lantern-400 text-twilight-950 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">Badge Unlocked: Honorary Lantern Keeper!</span>
+                <p class="text-xs text-parchment-50">You found every single lantern! Attach your secret Keeper Code (<strong>LANTERN-KEEPER-5</strong>) to your Quote Scroll so Kenzie knows you explored the entire realm.</p>
+                <button type="button" onclick="claimKeeperCode()" class="btn-lantern font-bold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i><span>Attach Secret Code to Quote Scroll →</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- ================================================================= -->
@@ -4425,42 +4877,44 @@
             }
         }
 
-        // 6. ENCHANTED TWILIGHT CHIMES & HARP SOUNDSCAPE (WEB AUDIO SYNTHESIS)
+        // 6. ENCHANTED TWILIGHT SOUNDSCAPES (FOREST HARP & OCEAN WAVES) + MOOD
         let audioCtx = null;
         let ambiencePlaying = false;
+        let soundMode = 'off'; // 'off' | 'harp' | 'ocean'
         let chimeInterval = null;
+        let oceanNode = null;
+        let oceanGainNode = null;
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
 
         function playSingleChimeNote(freq, maxGain = 0.045) {
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                const now = audioCtx.currentTime;
-
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
+                const ctxA = ensureAudioCtx();
+                const now = ctxA.currentTime;
+                const osc1 = ctxA.createOscillator();
+                const osc2 = ctxA.createOscillator();
+                const gain = ctxA.createGain();
                 osc1.type = 'sine';
                 osc2.type = 'triangle';
                 osc1.frequency.setValueAtTime(freq, now);
                 osc2.frequency.setValueAtTime(freq * 2, now);
-
-                const osc2Gain = audioCtx.createGain();
+                const osc2Gain = ctxA.createGain();
                 osc2Gain.gain.setValueAtTime(0.18, now);
-
                 gain.gain.setValueAtTime(0.0008, now);
                 gain.gain.exponentialRampToValueAtTime(maxGain, now + 0.18);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
-
                 osc1.connect(gain);
                 osc2.connect(osc2Gain);
                 osc2Gain.connect(gain);
-                gain.connect(audioCtx.destination);
-
+                gain.connect(ctxA.destination);
                 osc1.start(now);
                 osc2.start(now);
                 osc1.stop(now + 4.3);
@@ -4475,34 +4929,102 @@
             });
         }
 
+        function stopAllAmbience() {
+            if (chimeInterval) { clearInterval(chimeInterval); chimeInterval = null; }
+            if (oceanNode) {
+                try { oceanNode.stop(); oceanNode.disconnect(); } catch (e) {}
+                oceanNode = null;
+            }
+            if (oceanGainNode) {
+                try { oceanGainNode.disconnect(); } catch (e) {}
+                oceanGainNode = null;
+            }
+        }
+
+        function startOceanWaves() {
+            try {
+                const ctxA = ensureAudioCtx();
+                const bufferSize = ctxA.sampleRate * 4;
+                const noiseBuffer = ctxA.createBuffer(1, bufferSize, ctxA.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    output[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = output[i];
+                    output[i] *= 2.4;
+                }
+                const whiteNoise = ctxA.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const filter = ctxA.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(340, ctxA.currentTime);
+
+                const gain = ctxA.createGain();
+                gain.gain.setValueAtTime(0.06, ctxA.currentTime);
+
+                const lfo = ctxA.createOscillator();
+                const lfoGain = ctxA.createGain();
+                lfo.frequency.setValueAtTime(0.14, ctxA.currentTime);
+                lfoGain.gain.setValueAtTime(0.035, ctxA.currentTime);
+                lfo.connect(lfoGain);
+                lfoGain.connect(gain.gain);
+                lfo.start();
+
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctxA.destination);
+                whiteNoise.start();
+                oceanNode = whiteNoise;
+                oceanGainNode = gain;
+            } catch (e) {}
+        }
+
         function toggleTwilightAmbience() {
             const icon = document.getElementById('sound-toggle-icon');
             const label = document.getElementById('sound-toggle-label');
-            ambiencePlaying = !ambiencePlaying;
+            stopAllAmbience();
 
-            if (ambiencePlaying) {
-                if (icon) icon.className = 'fa-solid fa-volume-low text-lantern-300';
-                if (label) label.textContent = 'Twilight Chimes: On';
+            if (soundMode === 'off') {
+                soundMode = 'harp';
+                ambiencePlaying = true;
+                if (icon) icon.className = 'fa-solid fa-music text-lantern-300';
+                if (label) label.textContent = 'Forest Harp';
                 const notes = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
                 playWishArpeggio();
                 chimeInterval = setInterval(() => {
-                    if (!ambiencePlaying) return;
+                    if (soundMode !== 'harp') return;
                     const note = notes[Math.floor(Math.random() * notes.length)];
                     playSingleChimeNote(note, 0.04);
-                    if (Math.random() > 0.55) {
-                        setTimeout(() => {
-                            if (ambiencePlaying) {
-                                const harmony = notes[Math.floor(Math.random() * notes.length)];
-                                playSingleChimeNote(harmony, 0.028);
-                            }
-                        }, 450);
-                    }
                 }, 2900);
+            } else if (soundMode === 'harp') {
+                soundMode = 'ocean';
+                ambiencePlaying = true;
+                if (icon) icon.className = 'fa-solid fa-water text-forest-300';
+                if (label) label.textContent = 'Ocean Waves';
+                startOceanWaves();
+                playSingleChimeNote(523.25, 0.03);
             } else {
+                soundMode = 'off';
+                ambiencePlaying = false;
                 if (icon) icon.className = 'fa-solid fa-volume-xmark text-lantern-400';
-                if (label) label.textContent = 'Twilight Chimes: Off';
-                if (chimeInterval) clearInterval(chimeInterval);
+                if (label) label.textContent = 'Sound: Off';
             }
+        }
+
+        function toggleGoldenMood() {
+            const isGolden = document.body.classList.toggle('golden-mode');
+            const btn = document.getElementById('mood-toggle-btn');
+            const label = document.getElementById('mood-toggle-label');
+            if (btn) btn.setAttribute('aria-pressed', String(isGolden));
+            if (label) label.textContent = isGolden ? 'Golden Hour' : 'Starlight';
+        }
+
+        function openDclCalculator() {
+            switchPage('home', 'booking-calculator');
+            setTimeout(() => switchCalcMode('dcl'), 80);
         }
 
         // 7. STORYBOOK FULL-SCREEN PHOTO LIGHTBOX
@@ -4530,7 +5052,10 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeScavengerModal();
+            }
         });
 
         // 8. INTERACTIVE TRIP COUNTDOWN & KEY BOOKING WINDOW CALCULATOR
@@ -4897,6 +5422,769 @@
             }
         }
         renderResortMatches();
+
+        // 11. LIVE FLOATING SKY LANTERNS & TWILIGHT FIREWORKS STUDIO
+        const skyCanvas = document.getElementById('lantern-sky-canvas');
+        const skyCtx = skyCanvas ? skyCanvas.getContext('2d') : null;
+        let skyLanterns = [];
+        let skyFireworks = [];
+        let skyStars = [];
+        let selectedSkyColor = 'gold';
+        const skyColorPalette = {
+            gold:     { main: '#ffd166', core: '#fff8dc', glow: 'rgba(255, 209, 102, 0.85)' },
+            teal:     { main: '#5eead4', core: '#e6fffa', glow: 'rgba(94, 234, 212, 0.85)' },
+            amethyst: { main: '#c299c5', core: '#f8e9fa', glow: 'rgba(194, 153, 197, 0.85)' }
+        };
+
+        function resizeSkyCanvas() {
+            if (!skyCanvas) return;
+            const rect = skyCanvas.getBoundingClientRect();
+            skyCanvas.width = Math.max(300, Math.floor(rect.width));
+            skyCanvas.height = Math.max(240, Math.floor(rect.height));
+            skyStars = [];
+            for (let i = 0; i < 65; i++) {
+                skyStars.push({
+                    x: Math.random() * skyCanvas.width,
+                    y: Math.random() * skyCanvas.height * 0.82,
+                    r: Math.random() * 1.6 + 0.5,
+                    a: Math.random() * 0.7 + 0.25
+                });
+            }
+        }
+
+        function spawnSkyLantern(text, colorKey, startY) {
+            if (!skyCanvas) return;
+            const pal = skyColorPalette[colorKey] || skyColorPalette.gold;
+            skyLanterns.push({
+                x: Math.random() * (skyCanvas.width * 0.76) + skyCanvas.width * 0.12,
+                y: startY !== undefined ? startY : skyCanvas.height + 24,
+                vy: -(Math.random() * 0.42 + 0.28),
+                sway: Math.random() * Math.PI * 2,
+                w: 22 + Math.random() * 8,
+                h: 30 + Math.random() * 10,
+                text: text || '',
+                pal: pal
+            });
+            const counter = document.getElementById('sky-lantern-counter');
+            if (counter) counter.textContent = String(skyLanterns.length);
+        }
+
+        function triggerSkyFirework(x, y) {
+            if (calmModeActive || !skyCanvas) return;
+            const colors = ['#ffd166', '#5eead4', '#c299c5', '#ffeba8', '#f5b041'];
+            const c = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 28; i++) {
+                const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 2.6 + 1.1;
+                skyFireworks.push({
+                    x: x, y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.01,
+                    color: c,
+                    r: Math.random() * 2.2 + 1.1
+                });
+            }
+            if (ambiencePlaying) playSingleChimeNote(783.99 + Math.random() * 220, 0.032);
+        }
+
+        function selectLanternColor(colorKey, btnEl) {
+            selectedSkyColor = colorKey;
+            document.querySelectorAll('.sky-color-btn').forEach(b => {
+                b.classList.remove('active', 'bg-lantern-400/20', 'bg-forest-400/20', 'bg-castle-500/25', 'font-bold');
+                b.classList.add('bg-twilight-900', 'font-semibold');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-twilight-900', 'font-semibold');
+                btnEl.classList.add('active', 'font-bold');
+                btnEl.classList.add(colorKey === 'teal' ? 'bg-forest-400/20' : (colorKey === 'amethyst' ? 'bg-castle-500/25' : 'bg-lantern-400/20'));
+            }
+        }
+
+        function releaseUserLantern() {
+            const input = document.getElementById('sky-wish-input');
+            const wishText = (input?.value || '').trim() || 'A Fairytale Wish';
+            spawnSkyLantern(wishText, selectedSkyColor, skyCanvas ? skyCanvas.height - 25 : 300);
+            if (input) input.value = '';
+            if (ambiencePlaying) playWishArpeggio();
+        }
+
+        function launchFireworksFinale() {
+            if (!skyCanvas) return;
+            if (calmModeActive) {
+                showLanternToast('Calm Mode Active', 'Fireworks flashes are paused while Calm Mode is on. Turn off Calm Mode anytime to launch fireworks!');
+                return;
+            }
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const fx = skyCanvas.width * (0.18 + Math.random() * 0.64);
+                    const fy = skyCanvas.height * (0.18 + Math.random() * 0.42);
+                    triggerSkyFirework(fx, fy);
+                }, i * 260);
+            }
+        }
+
+        if (skyCanvas && skyCtx) {
+            resizeSkyCanvas();
+            window.addEventListener('resize', resizeSkyCanvas);
+            const seedWishes = [
+                { t: 'Fireworks Without the Rush', c: 'gold' },
+                { t: 'Castaway Cay Morning', c: 'teal' },
+                { t: 'Sensory-Friendly Smiles', c: 'amethyst' },
+                { t: 'First Castle Glimpse', c: 'gold' },
+                { t: 'Mickey Beignets at Dusk', c: 'gold' },
+                { t: 'Starlight at Sea', c: 'teal' }
+            ];
+            seedWishes.forEach((w, idx) => {
+                spawnSkyLantern(w.t, w.c, 65 + idx * 45);
+            });
+
+            skyCanvas.addEventListener('click', (e) => {
+                const r = skyCanvas.getBoundingClientRect();
+                triggerSkyFirework(e.clientX - r.left, e.clientY - r.top);
+            });
+
+            function animateSkyCanvas() {
+                if (!document.hidden) {
+                    skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+                    // Stars
+                    for (let i = 0; i < skyStars.length; i++) {
+                        const s = skyStars[i];
+                        skyCtx.fillStyle = `rgba(255, 248, 220, ${s.a})`;
+                        skyCtx.beginPath();
+                        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        skyCtx.fill();
+                    }
+                    // Subtle Castle + Pines Silhouette along bottom
+                    const h = skyCanvas.height, w = skyCanvas.width;
+                    skyCtx.fillStyle = '#070b19';
+                    skyCtx.beginPath();
+                    skyCtx.moveTo(0, h);
+                    skyCtx.lineTo(0, h - 22);
+                    skyCtx.lineTo(w * 0.44, h - 24);
+                    skyCtx.lineTo(w * 0.47, h - 56);
+                    skyCtx.lineTo(w * 0.50, h - 86);
+                    skyCtx.lineTo(w * 0.53, h - 56);
+                    skyCtx.lineTo(w * 0.56, h - 24);
+                    skyCtx.lineTo(w, h - 20);
+                    skyCtx.lineTo(w, h);
+                    skyCtx.closePath();
+                    skyCtx.fill();
+
+                    // Floating Lanterns
+                    for (let i = 0; i < skyLanterns.length; i++) {
+                        const l = skyLanterns[i];
+                        if (!calmModeActive) {
+                            l.sway += 0.015;
+                            l.y += l.vy;
+                            l.x += Math.sin(l.sway) * 0.35;
+                            if (l.y < -60) {
+                                l.y = h + 30;
+                                l.x = Math.random() * (w * 0.78) + w * 0.11;
+                            }
+                        }
+                        skyCtx.save();
+                        skyCtx.shadowBlur = 20;
+                        skyCtx.shadowColor = l.pal.glow;
+                        const grad = skyCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.h * 0.75);
+                        grad.addColorStop(0, l.pal.core);
+                        grad.addColorStop(0.65, l.pal.main);
+                        grad.addColorStop(1, 'rgba(13, 19, 42, 0.2)');
+                        skyCtx.fillStyle = grad;
+                        skyCtx.beginPath();
+                        skyCtx.roundRect(l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, 6);
+                        skyCtx.fill();
+                        if (l.text) {
+                            skyCtx.shadowBlur = 4;
+                            skyCtx.fillStyle = 'rgba(254, 249, 239, 0.9)';
+                            skyCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                            skyCtx.textAlign = 'center';
+                            skyCtx.fillText(l.text, l.x, l.y + l.h / 2 + 14);
+                        }
+                        skyCtx.restore();
+                    }
+
+                    // Fireworks particles
+                    for (let i = skyFireworks.length - 1; i >= 0; i--) {
+                        const p = skyFireworks[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.032;
+                        p.alpha -= p.decay;
+                        if (p.alpha <= 0) { skyFireworks.splice(i, 1); continue; }
+                        skyCtx.save();
+                        skyCtx.globalAlpha = p.alpha;
+                        skyCtx.fillStyle = p.color;
+                        skyCtx.shadowBlur = 12;
+                        skyCtx.shadowColor = p.color;
+                        skyCtx.beginPath();
+                        skyCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        skyCtx.fill();
+                        skyCtx.restore();
+                    }
+                }
+                requestAnimationFrame(animateSkyCanvas);
+            }
+            animateSkyCanvas();
+        }
+
+        // 12. SITE-WIDE HIDDEN LANTERN SCAVENGER HUNT (5 SECRETS)
+        const scavengerSecrets = {
+            1: { loc: 'Wishing Well', secret: 'Magic Kingdom Secret: Ask a Cast Member inside Sir Mickey\'s (behind the castle) for complimentary "Pixie Dust" hair sparkles!' },
+            2: { loc: 'Walt Disney World Guide', secret: 'EPCOT Secret: Stop by Club Cool to sample complimentary sodas from around the globe—just brace yourself for Italy\'s famous Beverly!' },
+            3: { loc: 'Disney Cruise Line Guide', secret: 'Cruise Secret: Order Mickey Premium Ice Cream Bars from 24-hour complimentary room service even though they aren\'t printed on the menu!' },
+            4: { loc: 'Universal & Epic Guide', secret: 'Universal Secret: Step inside the red London phone booth outside Diagon Alley and dial 62442 ("MAGIC") to reach the Ministry of Magic!' },
+            5: { loc: 'Meet Kenzie', secret: 'Resort Secret: Watch Magic Kingdom\'s fireworks from the Polynesian Village beach—the full musical soundtrack pipes right through the beach speakers!' }
+        };
+        let foundLanterns = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem('cbc_found_lanterns') || '[]');
+            if (Array.isArray(saved)) foundLanterns = saved;
+        } catch (e) {}
+
+        let toastTimer = null;
+        function showLanternToast(title, body) {
+            const t = document.getElementById('lantern-toast');
+            const tt = document.getElementById('lantern-toast-title');
+            const tb = document.getElementById('lantern-toast-body');
+            if (!t) return;
+            if (tt) tt.textContent = title;
+            if (tb) tb.textContent = body;
+            t.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 6500);
+        }
+
+        function syncScavengerUI() {
+            const pillText = document.getElementById('scavenger-pill-text');
+            if (pillText) pillText.textContent = `Lantern Hunt: ${foundLanterns.length} / 5`;
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById('hidden-lantern-' + i);
+                if (btn && foundLanterns.includes(i)) {
+                    btn.classList.add('found');
+                    btn.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Lantern #${i} Found!</span>`;
+                }
+            }
+            const list = document.getElementById('scavenger-secrets-list');
+            if (list) {
+                list.innerHTML = [1, 2, 3, 4, 5].map(num => {
+                    const item = scavengerSecrets[num];
+                    const unlocked = foundLanterns.includes(num);
+                    return unlocked
+                        ? `<div class="bg-twilight-950/90 border border-forest-300/45 rounded-xl p-3"><strong class="text-forest-300 block mb-0.5"><i class="fa-solid fa-circle-check mr-1"></i>Lantern #${num} (${item.loc})</strong><span class="text-parchment-100/90">${item.secret}</span></div>`
+                        : `<div class="bg-twilight-950/60 border border-lantern-300/20 rounded-xl p-3 text-parchment-100/60"><strong class="text-lantern-300/80"><i class="fa-solid fa-lock mr-1"></i>Lantern #${num}:</strong> Still hidden inside <em>${item.loc}</em>...</div>`;
+                }).join('');
+            }
+            const reward = document.getElementById('scavenger-reward-box');
+            if (reward) {
+                if (foundLanterns.length >= 5) reward.classList.remove('hidden');
+                else reward.classList.add('hidden');
+            }
+        }
+
+        function findHiddenLantern(num, btnEl) {
+            const isNew = !foundLanterns.includes(num);
+            if (isNew) {
+                foundLanterns.push(num);
+                try { localStorage.setItem('cbc_found_lanterns', JSON.stringify(foundLanterns)); } catch (e) {}
+            }
+            if (btnEl) {
+                const r = btnEl.getBoundingClientRect();
+                spawnWishBurst(r.left + r.width / 2, r.top + r.height / 2);
+            }
+            if (ambiencePlaying) playWishArpeggio();
+            syncScavengerUI();
+            showLanternToast(`Lantern #${num} Discovered! (${foundLanterns.length}/5)`, scavengerSecrets[num].secret);
+            if (foundLanterns.length >= 5 && isNew) {
+                setTimeout(() => openScavengerModal(), 650);
+            }
+        }
+
+        function openScavengerModal() {
+            syncScavengerUI();
+            const m = document.getElementById('scavenger-modal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeScavengerModal() {
+            const m = document.getElementById('scavenger-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function claimKeeperCode() {
+            closeScavengerModal();
+            switchPage('home', 'quote-request');
+            const notes = document.getElementById('quote-notes');
+            if (notes) {
+                const prefix = notes.value.trim() ? notes.value.trim() + '\n' : '';
+                if (!notes.value.includes('LANTERN-KEEPER-5')) {
+                    notes.value = prefix + 'Secret Scavenger Hunt Badge Unlocked: LANTERN-KEEPER-5 (All 5 Hidden Lanterns Found!)';
+                }
+            }
+        }
+        syncScavengerUI();
+
+        // 13. LANTERN MAGIC STUDIO TAB SWITCHER
+        function switchStudioTab(tabId, btnEl) {
+            document.querySelectorAll('.studio-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById('studio-panel-' + tabId);
+            if (panel) panel.classList.remove('hidden');
+            document.querySelectorAll('.studio-tab-btn').forEach(b => {
+                b.setAttribute('aria-selected', 'false');
+                b.className = 'studio-tab-btn bg-twilight-900/90 hover:bg-twilight-800 text-parchment-100 border border-lantern-300/35 font-semibold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition';
+            });
+            const target = btnEl || document.getElementById('studio-tab-' + tabId);
+            if (target) {
+                target.setAttribute('aria-selected', 'true');
+                target.className = 'studio-tab-btn bg-lantern-400 hover:bg-lantern-300 text-twilight-950 font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 transition shadow-lg';
+            }
+            if (tabId === 'poster') renderKeepsakePoster();
+        }
+
+        // 14. COUNTDOWN KEEPSAKE POSTER GENERATOR & PNG DOWNLOADER
+        function renderKeepsakePoster() {
+            const c = document.getElementById('keepsake-poster-canvas');
+            if (!c) return;
+            const g = c.getContext('2d');
+            const fam = (document.getElementById('poster-family')?.value || 'Your Family').trim();
+            const title = (document.getElementById('poster-title')?.value || 'Fairytale Vacation').trim();
+            const dateInput = document.getElementById('poster-date');
+            const bgSrc = document.getElementById('poster-backdrop')?.value || 'images/wdw-magic-kingdom.jpg';
+
+            const today = new Date();
+            const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            if (dateInput && !dateInput.value) {
+                const def = addDaysLocal(todayMid, 75);
+                dateInput.value = `${def.getFullYear()}-${String(def.getMonth() + 1).padStart(2, '0')}-${String(def.getDate()).padStart(2, '0')}`;
+            }
+            let countdownText = 'Adventure Awaits!';
+            let dateLine = '';
+            if (dateInput && dateInput.value) {
+                const pts = dateInput.value.split('-').map(Number);
+                const dObj = new Date(pts[0], pts[1] - 1, pts[2]);
+                const diff = Math.round((dObj - todayMid) / 86400000);
+                dateLine = formatFriendlyDate(dObj);
+                countdownText = diff > 0 ? `${diff} Days Until Magic!` : (diff === 0 ? 'Today Is Departure Day!' : 'Memories Forever!');
+            }
+
+            const drawOverlay = () => {
+                const grad = g.createLinearGradient(0, 0, 0, 675);
+                grad.addColorStop(0, 'rgba(7, 11, 25, 0.58)');
+                grad.addColorStop(0.45, 'rgba(13, 19, 42, 0.35)');
+                grad.addColorStop(1, 'rgba(7, 11, 25, 0.88)');
+                g.fillStyle = grad;
+                g.fillRect(0, 0, 1200, 675);
+
+                // Golden Double Storybook Frame
+                g.strokeStyle = 'rgba(255, 209, 102, 0.85)';
+                g.lineWidth = 4;
+                g.strokeRect(24, 24, 1152, 627);
+                g.strokeStyle = 'rgba(255, 209, 102, 0.35)';
+                g.lineWidth = 1.5;
+                g.strokeRect(36, 36, 1128, 603);
+
+                g.textAlign = 'center';
+                g.fillStyle = '#ffd166';
+                g.font = '700 20px "Plus Jakarta Sans", sans-serif';
+                g.fillText('★  OFFICIAL FAIRYTALE TRIP COUNTDOWN  ★', 600, 96);
+
+                g.shadowColor = 'rgba(255, 209, 102, 0.55)';
+                g.shadowBlur = 18;
+                g.fillStyle = '#fef9ef';
+                g.font = '700 58px Georgia, serif';
+                g.fillText(fam, 600, 190);
+
+                g.shadowBlur = 6;
+                g.fillStyle = '#ffeba8';
+                g.font = 'italic 34px Georgia, serif';
+                g.fillText(title, 600, 248);
+
+                // Center Countdown Pill
+                g.shadowBlur = 0;
+                g.fillStyle = 'rgba(13, 19, 42, 0.84)';
+                g.strokeStyle = '#ffd166';
+                g.lineWidth = 2.5;
+                g.beginPath();
+                g.roundRect(330, 305, 540, 130, 26);
+                g.fill();
+                g.stroke();
+
+                g.fillStyle = '#ffd166';
+                g.font = '800 44px Georgia, serif';
+                g.fillText(countdownText, 600, 368);
+                g.fillStyle = '#5eead4';
+                g.font = '600 22px "Plus Jakarta Sans", sans-serif';
+                g.fillText(dateLine, 600, 412);
+
+                // Footer Brand Signature
+                g.fillStyle = 'rgba(254, 249, 239, 0.9)';
+                g.font = '600 18px "Plus Jakarta Sans", sans-serif';
+                g.fillText('Planned With Care by Castle Bound Concierge  •  castleboundconcierge.com', 600, 608);
+            };
+
+            const img = new Image();
+            img.onload = () => {
+                g.clearRect(0, 0, 1200, 675);
+                g.drawImage(img, 0, 0, 1200, 675);
+                drawOverlay();
+            };
+            img.onerror = () => {
+                g.fillStyle = '#0d132a';
+                g.fillRect(0, 0, 1200, 675);
+                drawOverlay();
+            };
+            img.src = bgSrc;
+        }
+
+        function downloadKeepsakePoster() {
+            const c = document.getElementById('keepsake-poster-canvas');
+            if (!c) return;
+            try {
+                const a = document.createElement('a');
+                a.download = 'castle-bound-countdown-keepsake.png';
+                a.href = c.toDataURL('image/png');
+                a.click();
+            } catch (e) {
+                showLanternToast('Save Keepsake', 'Right-click or long-press the poster preview to save it directly to your device!');
+            }
+        }
+
+        function sharePosterToQuote() {
+            const fam = (document.getElementById('poster-family')?.value || '').trim();
+            const title = (document.getElementById('poster-title')?.value || '').trim();
+            const dVal = document.getElementById('poster-date')?.value || '';
+            prefillRealmQuote('Walt Disney World Resort');
+            const datesField = document.getElementById('quote-dates');
+            const notesField = document.getElementById('quote-notes');
+            if (datesField && dVal) datesField.value = dVal;
+            if (notesField) notesField.value = `We created a Countdown Keepsake for "${fam} — ${title}" and would love Kenzie's complimentary planning help!`;
+        }
+        renderKeepsakePoster();
+
+        // 15. FAIRYTALE TRAVEL PERSONALITY QUIZ
+        const persAnswers = ['wanderer', 'wanderer', 'stargazer'];
+        const persProfiles = {
+            wanderer: {
+                title: 'The Peaceful Lantern Wanderer',
+                badge: 'Calm & Restorative Magic',
+                img: 'images/resort-disney-springs-area.jpg',
+                desc: 'You believe the best magic happens when nobody is rushing! Quiet courtyards, midday pool breaks, Mickey beignets, and sensory-friendly resort sanctuaries are your sweet spot.',
+                bestMatch: 'Port Orleans – French Quarter, Wilderness Lodge, or a Deluxe Villa'
+            },
+            royal: {
+                title: 'The Rope-Drop Royal',
+                badge: 'High-Energy Kingdom Conqueror',
+                img: 'images/wdw-magic-kingdom.jpg',
+                desc: 'You thrive on Early Theme Park Entry, crisp Lightning Lane timing, and checking off every headliner from TRON to Rise of the Resistance before lunch!',
+                bestMatch: 'Contemporary Resort, Pop Century (Skyliner), or Universal Express Hotels'
+            },
+            foodie: {
+                title: 'The World Showcase Foodie',
+                badge: 'Culinary & Festival Connoisseur',
+                img: 'images/wdw-epcot.jpg',
+                desc: 'You plan your park days around EPCOT festival booths, 60-day rooftop dining tables, Dole Whips, and late-night Gideon\'s cookies at Disney Springs.',
+                bestMatch: 'Beach Club, Riviera Resort, or BoardWalk Inn (Walk to EPCOT!)'
+            },
+            captain: {
+                title: 'The Starlit Sea Captain',
+                badge: 'Effortless Ocean Voyager',
+                img: 'images/realm-cruise.jpg',
+                desc: 'Unpacking once, waking up to turquoise private islands, rotational themed dinners, and 24-hour room service Mickey bars sound like pure perfection to you.',
+                bestMatch: 'Disney Treasure / Fantasy + Brightline PREMIUM Land & Sea'
+            },
+            stargazer: {
+                title: 'The Twilight Stargazer',
+                badge: 'Fireworks & Evening Enchantment',
+                img: 'images/resort-polynesian.jpg',
+                desc: 'Sleepy mornings, glowing twilight pathways, Extended Evening Theme Park Hours, and front-row fireworks over the lagoon make your heart soar.',
+                bestMatch: 'Polynesian Village, Grand Floridian, or Animal Kingdom Lodge'
+            }
+        };
+        let currentPersKey = 'wanderer';
+
+        function setPersAnswer(qIdx, trait, btnEl) {
+            persAnswers[qIdx] = trait;
+            document.querySelectorAll('.pers-q' + qIdx).forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderPersonalityResult();
+        }
+
+        function renderPersonalityResult() {
+            const counts = {};
+            persAnswers.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+            let best = 'wanderer', max = 0;
+            Object.keys(counts).forEach(k => { if (counts[k] > max) { max = counts[k]; best = k; } });
+            currentPersKey = best;
+            const p = persProfiles[best];
+            const box = document.getElementById('personality-result-card');
+            if (!box || !p) return;
+            box.innerHTML = `
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-lantern-300/45 aspect-[16/10]">
+                        <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-3">
+                    <span class="inline-block bg-lantern-400/20 border border-lantern-300/45 text-lantern-300 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">${p.badge}</span>
+                    <h4 class="font-fairytale text-2xl sm:text-3xl font-bold text-parchment-50 text-lantern-glow">${p.title}</h4>
+                    <p class="text-xs sm:text-sm text-parchment-100/90 leading-relaxed">${p.desc}</p>
+                    <p class="text-xs text-forest-300 font-semibold"><i class="fa-solid fa-sparkles mr-1.5"></i>Kenzie's Ideal Match: ${p.bestMatch}</p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button type="button" onclick="sendPersonalityToQuote()" class="btn-lantern font-bold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-2">
+                            <i class="fa-solid fa-scroll"></i><span>Send My Travel Vibe to Kenzie →</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendPersonalityToQuote() {
+            const p = persProfiles[currentPersKey];
+            prefillRealmQuote(currentPersKey === 'captain' ? 'Disney Cruise Line / Ocean Voyage' : 'Walt Disney World Resort');
+            const notes = document.getElementById('quote-notes');
+            if (notes && p) notes.value = `My Fairytale Travel Personality is "${p.title}" (${p.badge}) — please tailor my trip around ${p.bestMatch}!`;
+        }
+        renderPersonalityResult();
+
+        // 16. MAGICAL FORTUNE WHEEL (SVG + PHYSICS)
+        const wheelDecks = {
+            snacks: [
+                { label: 'Dole Whip', tip: 'Order Mobile Order at Aloha Isle in Adventureland—try the Pineapple-Vanilla Swirl or Pineapple Upside-Down Cake!' },
+                { label: 'Beignets', tip: 'Head to Scat Cat\'s Club Café at Port Orleans French Quarter (gluten-free Mickey beignets are made fresh to order!).' },
+                { label: 'Gideon\'s Cookie', tip: 'Half-pound cookies at Disney Springs—join the Virtual Queue right when you arrive so you skip standing in line.' },
+                { label: 'Spring Rolls', tip: 'The Adventureland Spring Roll Cart serves legendary Cheeseburger Spring Rolls—grab them right after Jungle Cruise!' },
+                { label: 'School Bread', tip: 'Kringla Bakeri in EPCOT\'s Norway pavilion: cardamom sweet bun filled with vanilla custard and toasted coconut.' },
+                { label: 'Num Num Cookie', tip: 'Warm giant chocolate-chunk Jack-Jack Num Num Cookie at Hollywood Studios right by Pixar Plaza.' },
+                { label: 'Churro Bowls', tip: 'Nomad Lounge at Animal Kingdom serves crispy, naturally gluten-free churros with vanilla crema and strawberry chili sauce!' },
+                { label: 'Cheeseburger Pods', tip: 'Satu\'li Canteen in Pandora—fluffy bao buns stuffed with savory cheeseburger filling, huge hit with kids and adults.' }
+            ],
+            challenges: [
+                { label: 'Hidden Mickeys', tip: 'See who in your family spots 5 Hidden Mickeys first—start in the queue for Haunted Mansion and Peter Pan\'s Flight!' },
+                { label: 'Pin Trading', tip: 'Grab a starter lanyard and trade pins at resort gift shops and Kidcot stations—Cast Members love trading with kids.' },
+                { label: 'Around World', tip: 'Collect all 11 free Kidcot Fun Stop postcards across every EPCOT World Showcase country!' },
+                { label: 'Skyliner Hop', tip: 'Take a zero-ticket twilight Skyliner resort hop: grab Riviera coffee, stroll Caribbean Beach, and watch EPCOT fireworks from the bridge!' },
+                { label: 'Wilderness Badge', tip: 'Become an official Wilderness Explorer at Animal Kingdom by earning 25+ interactive nature sticker badges.' },
+                { label: 'Pressed Penny', tip: 'Hunt down your favorite park\'s pressed penny machines—an affordable, lightweight souvenir kids adore collecting.' },
+                { label: 'Monorail Crawl', tip: 'Ride the Resort Monorail loop at dusk: Grand Floridian piano music, Polynesian Dole Whip, and Contemporary castle views!' },
+                { label: 'PhotoPass Magic', tip: 'Ask PhotoPass photographers for a "Magic Shot"—they\'ll add surprise animated characters right into your family photos!' }
+            ],
+            nights: [
+                { label: 'Verandah Cocoa', tip: 'Order complimentary warm cookies & hot chocolate to your cruise stateroom or villa balcony under the stars.' },
+                { label: 'Movie Under Stars', tip: 'Every Walt Disney World Resort hosts free outdoor Disney movies on the lawn—bring cozy pajamas and popcorn!' },
+                { label: 'Pirate Fireworks', tip: 'On Disney Cruise Line, find a quieter viewing spot on Deck 12 forward starboard for Pirate Night fireworks at sea!' },
+                { label: 'Campfire S\'mores', tip: 'Roast marshmallows at your Disney Resort evening campfire—Fort Wilderness even hosts Chip \'n\' Dale\'s Sing-Along!' },
+                { label: 'BoardWalk Stroll', tip: 'Walk along the glowing Crescent Lake BoardWalk for street magicians, ice cream at BoardWalk Ice Cream, and EPCOT fireworks.' },
+                { label: 'Springs Jazz', tip: 'Take the free Sassagoula River ferry to Disney Springs for twilight live music and waterside desserts.' },
+                { label: 'Quiet Cove Spa', tip: 'Adults on Disney Cruise Line: slip into the Senses Rainforest Room heated tile loungers while kids play in Oceaneer Club.' },
+                { label: 'Electrical Pageant', tip: 'Catch the nostalgic glowing Electrical Water Pageant floating across Seven Seas Lagoon from Polynesian or Wilderness Lodge!' }
+            ]
+        };
+        let activeWheelCat = 'snacks';
+        let currentWheelDeg = 0;
+
+        function buildFortuneWheelSvg() {
+            const g = document.getElementById('fortune-wheel-rotator');
+            if (!g) return;
+            const slices = wheelDecks[activeWheelCat];
+            const palette = ['#151e3f', '#231338', '#0a2629', '#1e2b58', '#391f5b', '#113e42', '#151e3f', '#2b3c75'];
+            const cx = 160, cy = 160, r = 148;
+            let html = '';
+            slices.forEach((sl, idx) => {
+                const a0 = (idx * 45 - 90) * Math.PI / 180;
+                const a1 = ((idx + 1) * 45 - 90) * Math.PI / 180;
+                const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0);
+                const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
+                const midAngle = idx * 45 + 22.5 - 90;
+                html += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${palette[idx % palette.length]}" stroke="#ffd166" stroke-width="1.8"></path>`;
+                html += `<text x="${cx}" y="${cy}" transform="rotate(${midAngle}, ${cx}, ${cy}) translate(88, 4)" fill="#fef9ef" font-size="11.5" font-weight="700" text-anchor="middle">${sl.label}</text>`;
+            });
+            g.innerHTML = html;
+        }
+
+        function setWheelCategory(cat, btnEl) {
+            activeWheelCat = cat;
+            document.querySelectorAll('.wheel-cat-btn').forEach(b => {
+                b.className = 'wheel-cat-btn bg-twilight-900 text-parchment-100 border border-lantern-300/35 font-semibold px-3.5 py-2 rounded-xl text-xs transition';
+            });
+            if (btnEl) btnEl.className = 'wheel-cat-btn active bg-lantern-400 text-twilight-950 font-bold px-3.5 py-2 rounded-xl text-xs transition';
+            buildFortuneWheelSvg();
+        }
+
+        function spinFortuneWheel() {
+            const slices = wheelDecks[activeWheelCat];
+            const winIdx = Math.floor(Math.random() * slices.length);
+            const sliceCenter = winIdx * 45 + 22.5;
+            const targetMod = (360 - sliceCenter) % 360;
+            const spins = calmModeActive ? 360 : 1440;
+            currentWheelDeg = currentWheelDeg - (currentWheelDeg % 360) + spins + targetMod;
+            const rot = document.getElementById('fortune-wheel-rotator');
+            if (rot) rot.style.transform = `rotate(${currentWheelDeg}deg)`;
+            if (ambiencePlaying) playSingleChimeNote(587.33, 0.04);
+            const delay = calmModeActive ? 850 : 4250;
+            setTimeout(() => {
+                const winner = slices[winIdx];
+                const tEl = document.getElementById('wheel-result-title');
+                const tipEl = document.getElementById('wheel-result-tip');
+                if (tEl) tEl.textContent = `★ ${winner.label}`;
+                if (tipEl) tipEl.textContent = winner.tip;
+                if (ambiencePlaying) playWishArpeggio();
+            }, delay);
+        }
+        buildFortuneWheelSvg();
+
+        // 17. PACK YOUR FAIRYTALE TRUNK CHECKLIST (AUTO-SAVED IN LOCALSTORAGE)
+        const trunkData = [
+            {
+                group: 'Walt Disney World Essentials',
+                icon: 'fa-chess-rook',
+                color: 'text-lantern-300',
+                items: [
+                    'MagicBand+ & USB Chargers',
+                    'Portable Phone Battery Bank',
+                    'Breathable Rain Ponchos (Florida showers!)',
+                    'Two Pairs of Broken-In Walking Shoes',
+                    'Collapsible Water Bottles & Cooling Towels',
+                    'Autograph Book & Chunky Click-Sharpie',
+                    'Ziploc Bags for Water Rides & Snacks',
+                    'Stroller Ribbon / Glow Tag for Night Parking'
+                ]
+            },
+            {
+                group: 'Disney Cruise Line Favorites',
+                icon: 'fa-ship',
+                color: 'text-forest-300',
+                items: [
+                    'Passports or Certified Birth Certificates + IDs',
+                    'Magnetic Stateroom Door Decorations',
+                    'Day Bag with Swimsuits (Bags Arrive Later!)',
+                    'Reef-Safe Sunscreen & Snorkel Masks',
+                    'Pirate Night Accessories & Outfits',
+                    'Lanyards for Key to the World Cards',
+                    'Motion-Sickness Bands / Ginger Chews',
+                    'Reusable Insulated Tumbler for Deck Drinks'
+                ]
+            },
+            {
+                group: 'Sensory Comfort & Care Kit',
+                icon: 'fa-ear-listen',
+                color: 'text-castle-400',
+                items: [
+                    'Noise-Reducing Headphones or Loop Earplugs',
+                    'Neck Fan / Clip-On Stroller Fan',
+                    'Polarized Sunglasses & Soft Sun Hat',
+                    'Favorite Safe Familiar Snacks (TSA-Friendly)',
+                    'Pocket Fidgets for Queue Transitions',
+                    'Chafe Balm & Blister Bandages',
+                    'Printed Custom Kenzie Quiet-Zone Cheat Sheet',
+                    'Backup Comfort Shirt (Light & Tag-Free)'
+                ]
+            }
+        ];
+        let checkedTrunk = {};
+        try { checkedTrunk = JSON.parse(localStorage.getItem('cbc_trunk_checked') || '{}') || {}; } catch (e) {}
+
+        function renderTrunkChecklist() {
+            const grid = document.getElementById('trunk-lists-grid');
+            if (!grid) return;
+            let total = 0, done = 0;
+            grid.innerHTML = trunkData.map((col, gIdx) => {
+                const itemsHtml = col.items.map((label, iIdx) => {
+                    const key = `g${gIdx}_i${iIdx}`;
+                    total++;
+                    const isChecked = !!checkedTrunk[key];
+                    if (isChecked) done++;
+                    return `
+                        <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-twilight-900/70 cursor-pointer transition">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTrunkItem('${key}', this.checked)" class="mt-0.5 accent-amber-400 w-4 h-4 rounded shrink-0">
+                            <span class="${isChecked ? 'line-through text-parchment-100/45' : 'text-parchment-100/90'}">${label}</span>
+                        </label>
+                    `;
+                }).join('');
+                return `
+                    <div class="bg-twilight-950/85 border border-lantern-300/25 rounded-2xl p-5 space-y-3">
+                        <h4 class="font-fairytale text-base font-bold ${col.color} flex items-center gap-2">
+                            <i class="fa-solid ${col.icon}"></i><span>${col.group}</span>
+                        </h4>
+                        <div class="space-y-1">${itemsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            const bar = document.getElementById('trunk-progress-bar');
+            const txt = document.getElementById('trunk-progress-text');
+            if (bar) bar.style.width = pct + '%';
+            if (txt) txt.textContent = pct === 100 ? '100% Ready for Magic! ★' : `${pct}% Packed (${done}/${total})`;
+        }
+
+        function toggleTrunkItem(key, val) {
+            checkedTrunk[key] = val;
+            try { localStorage.setItem('cbc_trunk_checked', JSON.stringify(checkedTrunk)); } catch (e) {}
+            renderTrunkChecklist();
+        }
+
+        function resetTrunkChecklist() {
+            checkedTrunk = {};
+            try { localStorage.removeItem('cbc_trunk_checked'); } catch (e) {}
+            renderTrunkChecklist();
+        }
+        renderTrunkChecklist();
+
+        // 18. BALLPARK TRIP BUDGET EXPLORER
+        function updateBudgetExplorer() {
+            const nights = Number(document.getElementById('bud-nights')?.value || 5);
+            const days = Number(document.getElementById('bud-days')?.value || 4);
+            const adults = Number(document.getElementById('bud-adults')?.value || 2);
+            const kids = Number(document.getElementById('bud-kids')?.value || 2);
+            const tier = document.getElementById('bud-tier')?.value || 'moderate';
+            const dining = document.getElementById('bud-dining')?.value || 'balanced';
+
+            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setT('bud-nights-val', `${nights} Night${nights === 1 ? '' : 's'}`);
+            setT('bud-days-val', `${days} Day${days === 1 ? '' : 's'}`);
+            setT('bud-adults-val', `${adults} Adult${adults === 1 ? '' : 's'}`);
+            setT('bud-kids-val', `${kids} Kid${kids === 1 ? '' : 's'}`);
+
+            const nightlyRates = { value: 215, moderate: 345, deluxe: 690, villa: 920 };
+            const roomsNeeded = tier === 'villa' ? Math.max(1, Math.ceil((adults + kids) / 8)) : Math.max(1, Math.ceil((adults + kids) / 4));
+            const resortCost = Math.round(nights * (nightlyRates[tier] || 345) * roomsNeeded);
+
+            const perDayAdult = days >= 5 ? 128 : (days >= 3 ? 148 : 168);
+            const perDayKid = perDayAdult - 8;
+            const ticketsCost = Math.round(days * (adults * perDayAdult + kids * perDayKid));
+
+            const diningPerDay = { quick: { a: 55, k: 30 }, balanced: { a: 95, k: 50 }, signature: { a: 160, k: 75 } }[dining] || { a: 95, k: 50 };
+            const diningCost = Math.round((nights + 1) * (adults * diningPerDay.a + kids * diningPerDay.k));
+
+            const totalMid = resortCost + ticketsCost + diningCost;
+            const low = Math.round((totalMid * 0.9) / 50) * 50;
+            const high = Math.round((totalMid * 1.12) / 50) * 50;
+            const fmt = (n) => '$' + n.toLocaleString('en-US');
+
+            setT('bud-resort-est', fmt(resortCost));
+            setT('bud-tickets-est', fmt(ticketsCost));
+            setT('bud-dining-est', fmt(diningCost));
+            setT('bud-total-range', `${fmt(low)} – ${fmt(high)}`);
+        }
+
+        function sendBudgetToQuote() {
+            const nights = document.getElementById('bud-nights')?.value || 5;
+            const days = document.getElementById('bud-days')?.value || 4;
+            const adults = document.getElementById('bud-adults')?.value || 2;
+            const kids = document.getElementById('bud-kids')?.value || 2;
+            const tier = document.getElementById('bud-tier')?.value || 'moderate';
+            const range = document.getElementById('bud-total-range')?.textContent || '';
+            prefillRealmQuote(tier === 'villa' ? 'Walt Disney World Deluxe Villa' : 'Walt Disney World Resort');
+            const party = document.getElementById('quote-party');
+            const notes = document.getElementById('quote-notes');
+            if (party) party.value = `${adults} Adults, ${kids} Kids`;
+            if (notes) notes.value = `Budget Explorer ballpark: ${nights} nights (${tier} tier), ${days} park days, estimated ${range}. Please check current Disney promos and exact package pricing!`;
+        }
+        updateBudgetExplorer();
     </script>
 </body>
 </html>
